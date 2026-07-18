@@ -578,11 +578,199 @@ body.mobile  {
 .mobile .tabs-inner .PageList .widget-content .pagelist-arrow {
   border-$startSide: 1px solid $(tabs.border.color);
 }
+/* --- MODERN MOBILE HAMBURGER MENU --- */
+.mobile-menu-btn {
+  display: none;
+  font-size: 24px; /* Slightly adjusted for better alignment with the box */
+  cursor: pointer;
+  color: $(header.text.color);
+  background: rgba(255, 255, 255, 0.05); /* Subtle, semi-transparent background tint */
+  border: 1.5px solid $(header.text.color); /* Matching outline using your header text color */
+  border-radius: 6px; /* Smooth, rounded corners for the outline box */
+  position: absolute;
+  top: 65px; /* Moved down 10px from the original 25px */
+  right: 20px;
+  z-index: 100;
+  padding: 6px 10px; /* Balanced padding to keep the box proportional */
+  transition: all 0.2s ease;
+}
+
+/* Optional: Slight hover effect to make it feel more interactive */
+.mobile-menu-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(1.05);
+}
+
+.mobile .mobile-menu-btn {
+  display: block;
+}
+
+/* Hide the old tabs completely on mobile */
+.mobile .tabs-inner {
+  display: none !important;
+}
+
+/* Smooth Sidebar Popout */
+.mobile-sidebar {
+  position: fixed;
+  top: 0;
+  left: -320px;
+  width: 280px;
+  height: 100vh;
+  background-color: $(content.background.color);
+  box-shadow: 4px 0 15px rgba(0,0,0,0.5);
+  transition: left 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+  z-index: 9999;
+  padding: 25px 20px;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+  overflow-y: auto;
+}
+
+.mobile-sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  z-index: 9998;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Sidebar Content Styling */
+.mobile-sidebar h3 {
+  color: $(widget.title.text.color);
+  font-family: $(body.font);
+  font-size: 18px;
+  margin-top: 10px;
+  margin-bottom: 15px;
+  border-bottom: 2px solid $(body.rule.color);
+  padding-bottom: 10px;
+}
+
+.mobile-sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 25px 0;
+}
+
+.mobile-sidebar ul li {
+  margin-bottom: 8px;
+}
+
+.mobile-sidebar ul li a {
+  display: block;
+  padding: 12px 18px;
+  text-decoration: none;
+  color: $(link.color);
+  background: $(body.background.color);
+  border-radius: 12px; /* Smooth rounded buttons */
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.mobile-sidebar ul li a:hover {
+  background: $(tabs.selected.background.color);
+  color: $(tabs.selected.text.color);
+  transform: translateX(5px);
+}
+
+.close-sidebar {
+  float: right;
+  font-size: 32px;
+  cursor: pointer;
+  color: $(body.text.color);
+  margin-top: -15px;
+  transition: color 0.2s;
+}
+
+.close-sidebar:hover {
+  color: $(link.hover.color);
+}
+
+/* Hide the original desktop links widget at the bottom of the page on mobile */
+.mobile #LinkList1 {
+  display: none !important;
+}
+/* --- MODERN MOBILE POST BLOCKS --- */
+/* Add padding to the mobile layout so the cards don't touch the screen edges */
+.mobile .main-inner .column-center-inner {
+  padding: 15px; 
+}
+
+/* Style the post cards (both on the main feed and individual post pages) */
+.mobile .mobile-post-outer, 
+.mobile .post-outer {
+  background-color: $(body.background.color); /* Darker grey matching the menu buttons */
+  border-radius: 16px; /* Modern rounded corners */
+  padding: 18px; /* Breathing room inside the card */
+  margin-bottom: 25px; /* Spacing between cards */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15); /* Soft drop shadow for depth */
+  border: 1px solid rgba(255, 255, 255, 0.05); /* Faint highlight border */
+}
+
+/* Clean up date header spacing so it sits nicely above the cards */
+.mobile h2.date-header {
+  margin: 0 0 10px 5px; 
+}
+
+.mobile .date-outer span {
+  background-color: transparent;
+  padding: 0;
+}
+
+/* Adjust title and snippet spacing inside the new rounded card */
+.mobile h3.mobile-index-title {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.mobile .mobile-index-contents {
+  padding-top: 5px;
+}
+
+/* Hide the default clunky ">" arrow for a cleaner modern card look */
+.mobile .mobile-index-arrow {
+  display: none;
+}
+
+/* --- MOBILE HERO POST (First Post Content Larger, Title Standard) --- */
+
+/* Target the very first post block on the mobile homepage */
+.mobile .blog-posts > div:first-child .mobile-post-outer {
+  padding: 24px; /* Slightly more breathing room inside the hero card */
+  border: 1px solid rgba(255, 255, 255, 0.15); /* Subtle border to pop the card */
+}
+
+/* Increase ONLY the text size of the snippet/content */
+.mobile .blog-posts > div:first-child .post-body {
+  font-size: 120%; 
+  line-height: 1.5;
+}
+
+/* Make thumbnail images full-width for the hero post */
+.mobile .blog-posts > div:first-child .mobile-index-thumbnail {
+  float: none;
+  display: block;
+  width: 100%;
+  margin: 0 0 15px 0;
+}
+
+.mobile .blog-posts > div:first-child .mobile-index-thumbnail img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px; /* Soft inner corners for the hero image */
+  box-sizing: border-box;
+}
+
 ]]></b:skin>
 
     <b:template-skin>
       <b:variable default='960px' name='content.width' type='length' value='1024px'/>
-      <b:variable default='0' name='main.column.left.width' type='length' value='260px'/>
+      <b:variable default='0' name='main.column.left.width' type='length' value='240px'/>
       <b:variable default='310px' name='main.column.right.width' type='length' value='0px'/>
 
       <![CDATA[
@@ -679,7 +867,7 @@ body.mobile  {
       gapi.load(&quot;gapi.iframes:gapi.iframes.style.bubble&quot;, function() {
         if (gapi.iframes &amp;&amp; gapi.iframes.getContext) {
           gapi.iframes.getContext().openChild({
-              url: &#39;https://www.blogger.com/navbar/7548249351154149539?origin\x3dhttp://localhost:80&#39;,
+              url: &#39;https://www.blogger.com/navbar/7548249351154149539?origin\x3dhttps://www.blogger.com&#39;,
               where: document.getElementById(&quot;navbar-iframe-container&quot;),
               id: &quot;navbar-iframe&quot;
           });
@@ -753,7 +941,18 @@ head.appendChild(script);
   <div class='fauxborder-left content-fauxborder-left'>
   <div class='fauxborder-right content-fauxborder-right'/>
   <div class='content-inner'>
+<!-- Mobile Menu Trigger -->
+<button class='mobile-menu-btn' onclick='toggleMobileMenu()'>&#9776;</button>
 
+<!-- Mobile Sidebar Structure -->
+<div class='mobile-sidebar-overlay' id='mobileOverlay' onclick='toggleMobileMenu()'/>
+<div class='mobile-sidebar' id='mobileSidebar'>
+  <span class='close-sidebar' onclick='toggleMobileMenu()'>&#215;</span>
+  <h3>Navigation</h3>
+  <ul id='mobilePageLinks'/>
+  <h3>My Links</h3>
+  <ul id='mobileSocialLinks'/>
+</div>
     <header>
     <div class='header-outer'>
     <div class='header-cap-top cap-top'>
@@ -859,7 +1058,7 @@ head.appendChild(script);
     <div class='fauxborder-right tabs-fauxborder-right'/>
     <div class='region-inner tabs-inner'>
       <b:section class='tabs' id='crosscol' maxwidgets='1' name='Cross-Column' showaddelement='yes'>
-        <b:widget id='PageList1' locked='false' title='Pages' type='PageList'>
+        <b:widget id='PageList1' locked='false' title='Pages' type='PageList' version='1'>
           <b:widget-settings>
             <b:widget-setting name='pageListJson'><![CDATA[{"8066450605014221443":{"href":"https://www.ericvb.com/p/about.html","position":2,"title":"About"},"link0":{"href":"http://www.ericvb.com/","position":0,"title":"Home"},"2542225000709286695":{"href":"https://www.ericvb.com/p/radio.html","position":1,"title":"Amateur Radio"}}]]></b:widget-setting>
             <b:widget-setting name='homeTitle'>Home</b:widget-setting>
@@ -867,32 +1066,14 @@ head.appendChild(script);
           <b:includable id='main'>
   <b:if cond='data:title != &quot;&quot;'><h2><data:title/></h2></b:if>
   <div class='widget-content'>
-    <b:if cond='data:mobile'>
-      <select expr:id='data:widget.instanceId + &quot;_select&quot;'>
-        <b:if cond='data:showPlaceholder'>
-          <option disabled='disabled' hidden='hidden' value=''>
-            <b:attr cond='!data:hasCurrentPage' name='selected' value='selected'/>
-            <b:message name='messages.moveToPage'/>
-          </option>
-        </b:if>
-        <b:loop values='data:links' var='link'>
-          <option expr:value='data:link.href'>
-            <b:attr cond='data:link.isCurrentPage' name='selected' value='selected'/>
-            <data:link.title/>
-          </option>
-        </b:loop>
-      </select>
-      <span class='pagelist-arrow'>&amp;#9660;</span>
-    <b:else/>
-      <ul>
-        <b:loop values='data:links' var='link'>
-          <li>
-            <b:class cond='data:link.isCurrentPage' name='selected'/>
-            <a expr:href='data:link.href'><data:link.title/></a>
-          </li>
-        </b:loop>
-      </ul>
-    </b:if>
+    <ul class='desktop-page-list'>
+      <b:loop values='data:links' var='link'>
+        <li>
+          <b:class cond='data:link.isCurrentPage' name='selected'/>
+          <a expr:href='data:link.href'><data:link.title/></a>
+        </li>
+      </b:loop>
+    </ul>
     <b:include name='quickedit'/>
   </div>
 </b:includable>
@@ -1963,6 +2144,66 @@ head.appendChild(script);
         document.body.className = document.body.className.replace(&#39;loading&#39;, &#39;&#39;);
       }, 10);
   </script>
+<script type='text/javascript'>
+//<![CDATA[
+function toggleMobileMenu() {
+    var sidebar = document.getElementById('mobileSidebar');
+    var overlay = document.getElementById('mobileOverlay');
+    
+    // Toggle Close
+    if (sidebar.style.left === '0px') {
+        sidebar.style.left = '-320px';
+        overlay.style.opacity = '0';
+        setTimeout(function(){ overlay.style.display = 'none'; }, 300);
+    } 
+    // Toggle Open
+    else {
+        overlay.style.display = 'block';
+        setTimeout(function(){ 
+            overlay.style.opacity = '1'; 
+            sidebar.style.left = '0px'; 
+        }, 10);
+        
+        var mobilePages = document.getElementById('mobilePageLinks');
+        var mobileSocial = document.getElementById('mobileSocialLinks');
+        
+        // Only build the menu once to avoid stacking duplicates
+        if (mobilePages.innerHTML === '' && mobileSocial.innerHTML === '') {
+            
+            // 1. Copy Pages (Grab from PageList or desktop page class, ignoring layout size)
+            var desktopPages = document.querySelectorAll('.PageList a, [id^="PageList"] a, .desktop-page-list li a');
+            desktopPages.forEach(function(link) {
+                var li = document.createElement('li');
+                li.appendChild(link.cloneNode(true));
+                mobilePages.appendChild(li);
+            });
+            
+            // 2. Copy Links (Grab from any LinkList widget)
+            var linksWidget = document.querySelectorAll('.LinkList a, [id^="LinkList"] a');
+            linksWidget.forEach(function(link) {
+                var li = document.createElement('li');
+                li.appendChild(link.cloneNode(true));
+                mobileSocial.appendChild(li);
+            });
+            
+            // Clean up: Hide headers if no elements were found to populate them
+            if (mobilePages.children.length === 0) {
+                var pagesHeader = mobilePages.previousElementSibling;
+                if (pagesHeader && pagesHeader.tagName === 'H3') {
+                    pagesHeader.style.display = 'none';
+                }
+            }
+            if (mobileSocial.children.length === 0) {
+                var linksHeader = mobileSocial.previousElementSibling;
+                if (linksHeader && linksHeader.tagName === 'H3') {
+                    linksHeader.style.display = 'none';
+                }
+            }
+        }
+    }
+}
+//]]>
+</script>
 </body>
 
 <macro:includable id='sections' var='col'>
@@ -2012,19 +2253,19 @@ head.appendChild(script);
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 15px 0;
+  padding: 1px 0;
   width: 100%;
 }
 
 .bmc-button-container img {
   height: 50px;
-  border-radius: 5px;
+  border-radius: 1px;
   transition: transform 0.2s ease;
   transform: scale(.75);
 }
 
 .bmc-button-container img:hover {
-  transform: scale(.85);
+  transform: scale(.80);
 }
 </style>
 
@@ -2090,7 +2331,7 @@ head.appendChild(script);
   </div>
 </b:includable>
   </b:widget>
-  <b:widget id='LinkList1' locked='false' title='Links' type='LinkList'>
+  <b:widget id='LinkList1' locked='false' mobile='yes' title='Links' type='LinkList'>
     <b:widget-settings>
       <b:widget-setting name='link-7'>https://github.com/vanberge</b:widget-setting>
       <b:widget-setting name='link-5'>https://bsky.app/profile/vanberge.ericvb.com</b:widget-setting>
@@ -2206,8 +2447,8 @@ head.appendChild(script);
   </b:widget>
   <b:widget id='Label1' locked='false' title='Labels' type='Label'>
     <b:widget-settings>
-      <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
-      <b:widget-setting name='display'>LIST</b:widget-setting>
+      <b:widget-setting name='sorting'>FREQUENCY</b:widget-setting>
+      <b:widget-setting name='display'>CLOUD</b:widget-setting>
       <b:widget-setting name='selectedLabelsList'/>
       <b:widget-setting name='showType'>ALL</b:widget-setting>
       <b:widget-setting name='showFreqNumbers'>false</b:widget-setting>
