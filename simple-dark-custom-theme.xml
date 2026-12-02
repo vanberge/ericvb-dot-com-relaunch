@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html b:version='2' class='v2' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
   <head>
-    <meta expr:content='data:blog.isMobile         ? &quot;width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0&quot;         : &quot;width=1100&quot;' name='viewport'/>
+    <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
     <b:include data='blog' name='all-head-content'/>
     <title><data:blog.pageTitle/></title>
 
@@ -39,12 +39,12 @@ URL:      www.blogger.com
    <Group description="Blog Title" selector=".header h1">
      <Variable name="header.font" description="Font" type="font"
          default="normal normal 60px Arial, Tahoma, Helvetica, FreeSans, sans-serif" value="normal normal 50px Roboto"/>
-     <Variable name="header.text.color" description="Title Color" type="color" default="#3399bb"  value="#ffffff"/>
+     <Variable name="header.text.color" description="Title Color" type="color" default="#3399bb" value="#ffffff"/>
    </Group>
 
    <Group description="Blog Description" selector=".header .description">
      <Variable name="description.text.color" description="Description Color" type="color"
-         default="#777777"  value="#aaaaaa"/>
+         default="#777777" value="#aaaaaa"/>
    </Group>
 
    <Group description="Tabs Text" selector=".tabs-inner .widget li a">
@@ -161,7 +161,7 @@ URL:      www.blogger.com
    <Variable name="mobile.background.overlay" description="Mobile Background Overlay" type="string"
        default="transparent none repeat scroll top left" value="transparent none repeat scroll top left"/>
    <Variable name="mobile.background.size" description="Mobile Background Size" type="string" default="auto" value="auto"/>
-   <Variable name="mobile.button.color" description="Mobile Button Color" type="color" default="#ffffff"  value="#ffffff"/>
+   <Variable name="mobile.button.color" description="Mobile Button Color" type="color" default="#ffffff" value="#ffffff"/>
 
    <Variable name="startSide" description="Side where text starts in blog language" type="automatic" default="left"/>
    <Variable name="endSide" description="Side where text ends in blog language" type="automatic" default="right"/>
@@ -752,13 +752,6 @@ body.mobile  {
 #mobileArchive li.collapsed > ul {
   display: none;
 }
-#mobileArchive li.collapsed > ul {
-  display: none;
-}
-}
-#mobileArchive li.collapsed > ul {
-  display: none;
-}
 
 /* 2. Fix the Link Bubbles & Post Counts */
 #mobileArchive a.post-count-link, 
@@ -975,6 +968,1027 @@ body.mobile  {
     </b:if>
 
     <b:include data='blog' name='google-analytics'/>
+
+    <style id='ericvb-gta6-theme' type='text/css'>/*<![CDATA[*/
+/* ==========================================================================
+   ERICVB.COM - GTA VI DARK MODE UPGRADE (DESKTOP + MOBILE, MAX 19VH HEADER)
+   ========================================================================== */
+
+:root {
+  --evb-bg-outer: #0b0a12;
+  --evb-bg-surface: #141320;
+  --evb-bg-card: #1b192b;
+  --evb-bg-elevated: #232038;
+  --evb-border-subtle: rgba(255, 255, 255, 0.08);
+  --evb-pink: #ff2a85;
+  --evb-coral: #ff7b54;
+  --evb-cyan: #00e5ff;
+  --evb-link: #7dc4ff;
+  --evb-text: #e4e6ef;
+  --evb-muted: #9ca3af;
+}
+
+html, body {
+  background-color: var(--evb-bg-outer) !important;
+  background-image: radial-gradient(ellipse 90% 380px at 50% 0%, rgba(255, 42, 133, 0.12), rgba(0, 229, 255, 0.04) 55%, transparent 100%) !important;
+  background-attachment: fixed;
+  color: var(--evb-text);
+}
+
+body {
+  padding: 12px 20px 36px 20px !important;
+}
+
+/* Hide legacy Blogger top navbar spacer so header sits crisp at top */
+#navbar-iframe-container, .navbar {
+  display: none !important;
+  height: 0 !important;
+}
+
+/* Main Blog Frame */
+.content-outer {
+  border-radius: 16px;
+  border: 1.5px solid rgba(255, 42, 133, 0.38);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65), 0 0 24px rgba(255, 42, 133, 0.08) !important;
+  overflow: hidden;
+  background: var(--evb-bg-surface) !important;
+}
+
+.content-inner {
+  background-color: var(--evb-bg-surface) !important;
+  padding: 0 !important;
+}
+
+/* --- ULTRA-COMPACT GTA VI HEADER BANNER (Strictly under 20 percent monitor height) --- */
+.header-outer {
+  background:
+    radial-gradient(circle at 0% 50%, rgba(11, 10, 18, 0.55) 0%, transparent 28%),
+    radial-gradient(circle at 100% 50%, rgba(11, 10, 18, 0.55) 0%, transparent 28%),
+    linear-gradient(180deg, #594fc2 0%, #a23dbe 32%, #e86b68 56%, #262238 74%, #12101f 100%) !important;
+  border-bottom: 2px solid var(--evb-cyan);
+  position: relative;
+}
+
+.region-inner.header-inner {
+  padding: 0 !important;
+  max-width: 100% !important;
+}
+
+#header-inner {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* When GTA Banner Image is uploaded in Blogger Layout - Header (Instead of title and description) */
+#header-inner a img,
+#Header1_headerimg {
+  height: clamp(140px, 18vh, 185px) !important;
+  max-height: 19vh !important;
+  width: auto !important;
+  max-width: 100% !important;
+  display: block;
+  margin: 0 auto;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+/* Fallback if no image uploaded yet: compact sleek neon header */
+.header-inner .Header .titlewrapper {
+  padding: 16px 26px 6px 26px !important;
+}
+.header-inner .Header .descriptionwrapper {
+  padding: 0 26px 14px 26px !important;
+}
+.Header h1 {
+  font-size: 34px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.8px;
+  text-shadow: 0 0 16px rgba(255, 42, 133, 0.55) !important;
+}
+
+/* --- SLEEK COMPACT NAVIGATION BAR (42px tall so Post 1 sits high above fold) --- */
+.tabs-outer {
+  background: rgba(10, 9, 18, 0.92) !important;
+  border-bottom: 1px solid rgba(255, 42, 133, 0.28);
+}
+
+.tabs-inner {
+  padding: 0 20px !important;
+}
+
+.tabs-inner .section:first-child,
+.tabs-inner .section:first-child ul,
+.tabs-inner .widget ul {
+  border: none !important;
+  margin: 0 !important;
+  background: transparent !important;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+}
+
+.tabs-inner .widget li {
+  float: none !important;
+  display: inline-flex;
+}
+
+.tabs-inner .widget li a {
+  border: 1px solid transparent !important;
+  border-radius: 8px;
+  padding: 6px 15px !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.4px;
+  color: #cbd5e1 !important;
+  background: transparent !important;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.2s ease,
+              color 0.2s ease,
+              border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.tabs-inner .widget li a:hover {
+  color: #ffffff !important;
+  background: rgba(255, 42, 133, 0.14) !important;
+  border-color: rgba(255, 42, 133, 0.5) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 42, 133, 0.22);
+}
+
+.tabs-inner .widget li.selected a {
+  color: #ffffff !important;
+  background: linear-gradient(90deg, rgba(255, 42, 133, 0.24), rgba(0, 229, 255, 0.16)) !important;
+  border-color: var(--evb-cyan) !important;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.2);
+}
+
+/* --- TIGHTENED TOP CONTENT PADDING SO POST 1 APPEARS IMMEDIATELY --- */
+.main-inner {
+  padding-top: 18px !important;
+  padding-bottom: 28px !important;
+}
+
+.fauxcolumn-left-outer .fauxcolumn-inner {
+  border-right: 1px solid var(--evb-border-subtle) !important;
+}
+
+/* --- MODERN DARK POST CARDS (Desktop and Single Post) --- */
+h2.date-header {
+  margin: 0 0 8px 4px !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+.date-header span {
+  color: var(--evb-coral) !important;
+  background: transparent !important;
+}
+
+body:not(.mobile) .post-outer {
+  background: var(--evb-bg-card);
+  border: 1px solid var(--evb-border-subtle);
+  border-radius: 14px;
+  padding: 22px 26px;
+  margin-bottom: 24px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  transition: border-color 0.2s ease;
+}
+
+body:not(.mobile) .post-outer:hover {
+  border-color: rgba(0, 229, 255, 0.26);
+}
+
+h3.post-title {
+  margin-top: 0 !important;
+  margin-bottom: 10px !important;
+  font-size: 24px !important;
+  font-weight: 800 !important;
+  line-height: 1.3;
+}
+
+h3.post-title a {
+  color: #ffffff !important;
+  text-decoration: none !important;
+  transition: color 0.18s ease;
+}
+
+h3.post-title a:hover {
+  color: var(--evb-cyan) !important;
+}
+
+.post-body {
+  color: var(--evb-text);
+  font-size: 15.5px !important;
+  line-height: 1.7 !important;
+}
+
+.post-body a:link, .post-body a:visited {
+  color: var(--evb-link);
+}
+
+.post-body a:hover {
+  color: var(--evb-cyan);
+}
+
+.post-body img {
+  max-width: 100% !important;
+  height: auto !important;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background: #0d0c16 !important;
+}
+
+.post-body blockquote {
+  border-left: 3px solid var(--evb-pink);
+  background: rgba(255, 42, 133, 0.06);
+  margin: 16px 0;
+  padding: 12px 18px;
+  border-radius: 0 8px 8px 0;
+}
+
+.post-body pre, .post-body code {
+  background: #0d0c16;
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  border-radius: 6px;
+  font-family: Consolas, Monaco, monospace;
+}
+
+.post-footer {
+  margin: 18px 0 0 0 !important;
+  padding: 10px 14px !important;
+  background: rgba(9, 8, 16, 0.55) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 10px;
+}
+
+.post-labels a {
+  display: inline-block;
+  background: rgba(0, 229, 255, 0.1);
+  color: var(--evb-cyan) !important;
+  border: 1px solid rgba(0, 229, 255, 0.28);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  margin: 2px 3px;
+  text-decoration: none !important;
+  transition: all 0.18s ease;
+}
+
+.post-labels a:hover {
+  background: rgba(255, 42, 133, 0.2);
+  border-color: var(--evb-pink);
+  color: #ffffff !important;
+}
+
+/* --- SIDEBAR WIDGET POLISH (Search, Links, Labels, Archive) --- */
+.column-left-inner {
+  padding: 0 14px 0 18px;
+}
+
+.sidebar .widget {
+  margin-bottom: 24px;
+}
+
+.sidebar div.widget h2,
+.sidebar div.widget h2.title {
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+  color: var(--evb-cyan) !important;
+  border-bottom: 1px solid rgba(0, 229, 255, 0.22);
+  padding-bottom: 7px;
+  margin-bottom: 12px !important;
+}
+
+/* Modern Dark Search Input + Neon Hover Button */
+table.gsc-search-box {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 6px 0;
+}
+
+input.gsc-input {
+  width: 100% !important;
+  box-sizing: border-box;
+  background: #0d0c16 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 8px !important;
+  padding: 7px 10px !important;
+  font-size: 13px !important;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input.gsc-input:focus {
+  border-color: var(--evb-cyan) !important;
+  box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.2);
+}
+
+input.gsc-search-button {
+  background: linear-gradient(90deg, var(--evb-pink), var(--evb-coral)) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 7px 12px !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+input.gsc-search-button:hover {
+  transform: translateY(-1px) scale(1.04);
+  box-shadow: 0 4px 14px rgba(255, 42, 133, 0.45);
+  filter: brightness(1.08);
+}
+
+/* Sidebar Links and Cloud Label Chips */
+.LinkList ul {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.LinkList ul li {
+  margin-bottom: 5px;
+}
+
+.LinkList ul li a {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: #d1d5db !important;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: all 0.18s ease;
+  text-decoration: none !important;
+}
+
+.LinkList ul li a:hover {
+  background: rgba(255, 42, 133, 0.14);
+  color: #ffffff !important;
+  transform: translateX(3px);
+}
+
+/* Desktop Blog Archive + Subscribe Sidebar Matching Pill Hover (No Underlines!) */
+#ArchiveList ul,
+#ArchiveList li,
+#BlogArchive1_ArchiveList ul,
+#BlogArchive1_ArchiveList li,
+#mobileArchive ul,
+#mobileArchive li {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-indent: 0 !important;
+  background-image: none !important;
+}
+
+#BlogArchive1_ArchiveList ul.evb-arch-months {
+  padding-left: 14px !important;
+  margin: 2px 0 6px 8px !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+
+#BlogArchive1_ArchiveList ul.evb-arch-posts {
+  padding-left: 14px !important;
+  margin: 2px 0 8px 8px !important;
+  border-left: 1px solid rgba(0, 229, 255, 0.22) !important;
+}
+
+#ArchiveList a,
+#ArchiveList a:hover,
+#BlogArchive1 a,
+#BlogArchive1 a:hover,
+#HTML3 a,
+#HTML3 a:hover,
+.Profile a,
+.Profile a:hover {
+  text-decoration: none !important;
+  text-indent: 0 !important;
+}
+
+/* Upgraded Desktop + Mobile Interactive Archive Pills (Identical to Links Hover!) */
+#BlogArchive1_ArchiveList li.evb-collapsed > ul {
+  display: none !important;
+}
+
+#BlogArchive1_ArchiveList .evb-arch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  margin-bottom: 3px;
+  border-radius: 8px;
+  color: #d1d5db;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.35 !important;
+  text-indent: 0 !important;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.18s ease;
+}
+
+#BlogArchive1_ArchiveList .evb-arch-row:hover {
+  background: rgba(255, 42, 133, 0.14);
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+#BlogArchive1_ArchiveList .evb-arch-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.35 !important;
+  text-indent: 0 !important;
+}
+
+#BlogArchive1_ArchiveList .evb-caret,
+#mobileArchive .evb-caret {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 14px !important;
+  height: 14px !important;
+  flex-shrink: 0;
+  line-height: 1 !important;
+  text-indent: 0 !important;
+  color: var(--evb-cyan);
+  transform-origin: 50% 50%;
+  transition: transform 0.18s ease;
+}
+
+#BlogArchive1_ArchiveList .evb-caret svg,
+#mobileArchive .evb-caret svg {
+  display: block;
+  width: 9px;
+  height: 9px;
+}
+
+#BlogArchive1_ArchiveList li.evb-expanded > .evb-arch-row .evb-caret,
+#mobileArchive li.evb-expanded > .evb-arch-row .evb-caret {
+  transform: rotate(90deg);
+}
+
+#BlogArchive1_ArchiveList .evb-count {
+  font-size: 12px;
+  color: var(--evb-muted);
+  margin-left: 6px;
+  flex-shrink: 0;
+  text-indent: 0 !important;
+}
+
+#BlogArchive1_ArchiveList a.evb-post-item {
+  display: block !important;
+  padding: 5px 10px !important;
+  margin: 0 0 3px 0 !important;
+  border-radius: 8px;
+  color: #aeb6c4 !important;
+  font-size: 12.8px !important;
+  line-height: 1.4 !important;
+  text-indent: 0 !important;
+  text-decoration: none !important;
+  transition: all 0.18s ease;
+}
+
+#BlogArchive1_ArchiveList a.evb-post-item:hover {
+  background: rgba(255, 42, 133, 0.14);
+  color: #ffffff !important;
+  transform: translateX(3px);
+  text-decoration: none !important;
+}
+
+/* Subscribe RSS / Atom Sidebar Links Matching Pill Hover */
+#HTML3 ul li {
+  padding: 5px 10px;
+  border-radius: 8px;
+  margin-bottom: 5px !important;
+  transition: all 0.18s ease;
+}
+
+#HTML3 ul li:hover {
+  background: rgba(255, 42, 133, 0.14);
+  transform: translateX(3px);
+}
+
+#HTML3 ul li a {
+  color: #d1d5db !important;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+#HTML3 ul li:hover a {
+  color: #ffffff !important;
+}
+
+/* About Me (Profile1) Sidebar Links Matching Pill Hover + Rounded Photo */
+#Profile1 a,
+#Profile1 a:link,
+#Profile1 a:visited,
+#Profile1 a:hover,
+.Profile a,
+.Profile a:hover {
+  text-decoration: none !important;
+}
+
+#Profile1 .widget-content::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+#Profile1 .profile-img {
+  float: left;
+  margin: 2px 10px 6px 0 !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background: #0d0c16 !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+#Profile1 a:hover .profile-img {
+  border-color: rgba(255, 42, 133, 0.55) !important;
+  box-shadow: 0 4px 12px rgba(255, 42, 133, 0.25) !important;
+  transform: translateY(-1px);
+}
+
+#Profile1 .profile-datablock {
+  overflow: hidden;
+  margin: 0 0 2px 0 !important;
+  padding-right: 4px;
+}
+
+#Profile1 .profile-data {
+  margin: 0 !important;
+}
+
+#Profile1 .profile-textblock {
+  margin: 4px 0 6px 0 !important;
+  color: var(--evb-muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+#Profile1 a.profile-name-link {
+  display: block !important;
+  box-sizing: border-box;
+  background-color: transparent !important;
+  background-repeat: no-repeat !important;
+  background-position: 8px center !important;
+  background-size: 15px 15px !important;
+  padding: 5px 8px 5px 28px !important;
+  margin: 0 0 3px 0 !important;
+  border-radius: 8px;
+  color: #d1d5db !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  text-decoration: none !important;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+#Profile1 a.profile-link {
+  display: block !important;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: 5px 8px !important;
+  margin: 0 4px 0 0 !important;
+  border-radius: 8px;
+  color: #d1d5db !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  text-decoration: none !important;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+#Profile1 a.profile-name-link:hover,
+#Profile1 a.profile-link:hover,
+#Profile1 .profile-textblock a:hover {
+  background-color: rgba(255, 42, 133, 0.14) !important;
+  color: #ffffff !important;
+  transform: translateX(3px);
+  text-decoration: none !important;
+}
+
+.cloud-label-widget-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cloud-label-widget-content .label-size {
+  font-size: 12px !important;
+  line-height: 1.2;
+}
+
+.cloud-label-widget-content .label-size a,
+.cloud-label-widget-content .label-size span {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #d1d5db !important;
+  text-decoration: none !important;
+  transition: all 0.18s ease;
+}
+
+.cloud-label-widget-content .label-size a:hover,
+.list-label-widget-content ul li a:hover {
+  background: rgba(255, 42, 133, 0.14) !important;
+  border-color: rgba(255, 42, 133, 0.45) !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  transform: translateY(-1px);
+}
+
+/* Pager and Popular Posts Cards */
+.blog-pager-older-link, .home-link, .blog-pager-newer-link {
+  display: inline-block;
+  background: var(--evb-bg-card) !important;
+  border: 1px solid rgba(255, 42, 133, 0.4);
+  border-radius: 8px;
+  padding: 8px 16px !important;
+  font-weight: 700;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease;
+}
+
+.blog-pager-older-link:hover, .home-link:hover, .blog-pager-newer-link:hover {
+  background: rgba(255, 42, 133, 0.16) !important;
+  border-color: rgba(255, 42, 133, 0.55) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* Clean Mobile Pager Layout (Fixes light-blue .mobile-link-button bleed and button overlap) */
+.mobile #blog-pager {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 12px 15px 22px 15px !important;
+  margin: 8px 0 0 0 !important;
+  height: auto !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+
+.mobile #blog-pager .mobile-link-button {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  line-height: normal !important;
+  float: none !important;
+  position: static !important;
+}
+
+.mobile #blog-pager #blog-pager-newer-link { order: 1; }
+.mobile #blog-pager #blog-pager-home-link { order: 2; }
+.mobile #blog-pager #blog-pager-home-link:first-child { margin: 0 auto !important; }
+.mobile #blog-pager #blog-pager-older-link { order: 3; }
+
+.mobile #blog-pager a.blog-pager-newer-link,
+.mobile #blog-pager a.blog-pager-older-link,
+.mobile #blog-pager #blog-pager-home-link a.home-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  min-height: 40px !important;
+  min-width: 52px !important;
+  padding: 8px 20px !important;
+  margin: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  line-height: 1.2 !important;
+  background: var(--evb-bg-outer) !important;
+  border: 1px solid rgba(255, 42, 133, 0.4) !important;
+  border-radius: 10px !important;
+  color: #ffffff !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+.mobile #blog-pager .mobile-desktop-link {
+  order: 4;
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  height: auto !important;
+  margin: 2px 0 0 0 !important;
+  padding: 0 !important;
+  float: none !important;
+  clear: both !important;
+  box-sizing: border-box !important;
+}
+
+.mobile #blog-pager .mobile-desktop-link a.home-link {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: auto !important;
+  padding: 10px 16px !important;
+  margin: 0 !important;
+  line-height: 1.3 !important;
+  background: var(--evb-bg-outer) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 10px !important;
+  color: var(--evb-muted) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  text-decoration: none !important;
+}
+
+.mobile #blog-pager a.blog-pager-newer-link:hover,
+.mobile #blog-pager a.blog-pager-older-link:hover,
+.mobile #blog-pager #blog-pager-home-link a.home-link:hover,
+.mobile #blog-pager .mobile-desktop-link a.home-link:hover {
+  background: rgba(255, 42, 133, 0.16) !important;
+  border-color: rgba(255, 42, 133, 0.5) !important;
+  color: #ffffff !important;
+  transform: none !important;
+}
+
+/* --- MOBILE AND NARROW SCREEN RESPONSIVENESS --- */
+.mobile-menu-btn {
+  top: 14px !important;
+  right: 14px !important;
+  color: #ffffff !important;
+  background: rgba(11, 10, 18, 0.78) !important;
+  backdrop-filter: blur(6px);
+  border: 1.5px solid var(--evb-cyan) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
+.mobile-sidebar {
+  background-color: var(--evb-bg-surface) !important;
+  border-right: 2px solid var(--evb-pink);
+  box-sizing: border-box !important;
+  width: min(300px, 85vw) !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 42, 133, 0.45) transparent;
+}
+
+.mobile-sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.mobile-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mobile-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 42, 133, 0.45);
+  border-radius: 999px;
+}
+
+/* Unified Deep-Dark Mobile Drawer Pills (Navigation, Links, Subscribe matching Archive) */
+#mobilePageLinks li,
+#mobileSocialLinks li {
+  margin-bottom: 6px !important;
+}
+
+#mobilePageLinks li a,
+#mobileSocialLinks li a {
+  display: block !important;
+  box-sizing: border-box;
+  padding: 10px 14px !important;
+  background: var(--evb-bg-outer) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 10px !important;
+  color: var(--evb-link) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease !important;
+}
+
+#mobilePageLinks li a:hover,
+#mobileSocialLinks li a:hover {
+  background: rgba(255, 42, 133, 0.14) !important;
+  border-color: rgba(255, 42, 133, 0.45) !important;
+  color: #ffffff !important;
+  transform: translateX(3px) !important;
+}
+
+#mobileSubscribe li {
+  box-sizing: border-box;
+  padding: 10px 14px !important;
+  margin-bottom: 6px !important;
+  background: var(--evb-bg-outer) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 10px !important;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease !important;
+}
+
+#mobileSubscribe li a {
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  color: var(--evb-link) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+#mobileSubscribe li:hover {
+  background: rgba(255, 42, 133, 0.14) !important;
+  border-color: rgba(255, 42, 133, 0.45) !important;
+  transform: translateX(3px) !important;
+}
+
+#mobileSubscribe li:hover a {
+  background: transparent !important;
+  color: #ffffff !important;
+  transform: none !important;
+}
+
+/* Hide duplicate broken footer archive widget on ?m=1 mobile since drawer has full archive */
+.mobile #BlogArchive1 {
+  display: none !important;
+}
+
+/* Clean Mobile Archive Accordion Styles */
+#mobileArchive ul.evb-arch-list {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+#mobileArchive ul.evb-arch-months {
+  list-style: none !important;
+  padding: 0 0 0 14px !important;
+  margin: 4px 0 8px 6px !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+#mobileArchive ul.evb-arch-posts {
+  list-style: none !important;
+  padding: 0 0 0 14px !important;
+  margin: 4px 0 8px 6px !important;
+  border-left: 1px solid rgba(0, 229, 255, 0.2) !important;
+}
+
+#mobileArchive li.evb-collapsed > ul {
+  display: none !important;
+}
+
+#mobileArchive .evb-arch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  margin-bottom: 6px;
+  background: var(--evb-bg-outer);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  color: var(--evb-link);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+#mobileArchive .evb-arch-row:hover {
+  background: rgba(255, 42, 133, 0.14);
+  border-color: rgba(255, 42, 133, 0.4);
+  color: #ffffff;
+}
+
+#mobileArchive .evb-arch-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#mobileArchive .evb-count {
+  font-size: 12px;
+  color: var(--evb-muted);
+  font-weight: 600;
+}
+
+#mobileArchive a.evb-post-item {
+  display: block !important;
+  padding: 9px 12px !important;
+  margin-bottom: 5px !important;
+  background: var(--evb-bg-outer) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 8px !important;
+  color: #e4e6ef !important;
+  font-size: 13px !important;
+  line-height: 1.35 !important;
+  text-decoration: none !important;
+}
+
+#mobileArchive a.evb-post-item:hover {
+  background: rgba(255, 42, 133, 0.14) !important;
+  border-color: rgba(255, 42, 133, 0.45) !important;
+  color: #ffffff !important;
+  transform: translateX(3px);
+}
+
+.mobile .mobile-post-outer,
+.mobile .post-outer {
+  background-color: var(--evb-bg-card) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+
+.mobile #header-inner a img,
+.mobile #Header1_headerimg {
+  width: 100% !important;
+  height: auto !important;
+  max-height: 140px !important;
+  object-fit: cover;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+@media screen and (max-width: 1060px) {
+  body {
+    min-width: 0 !important;
+    padding: 8px 8px 24px 8px !important;
+  }
+  .content-outer, .content-fauxcolumn-outer, .region-inner {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+}
+
+@media screen and (max-width: 780px) {
+  .mobile-menu-btn {
+    display: block !important;
+  }
+  .tabs-outer {
+    display: none !important;
+  }
+  #header-inner a img,
+  #Header1_headerimg {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 140px !important;
+    object-fit: cover;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .main-inner .columns {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    display: flex;
+    flex-direction: column;
+  }
+  .main-inner .fauxcolumn-left-outer,
+  .main-inner .fauxcolumn-center-outer {
+    display: none !important;
+  }
+  .main-inner .column-center-outer,
+  .main-inner .column-left-outer {
+    position: static !important;
+    float: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  .main-inner .column-center-inner {
+    padding: 0 12px !important;
+  }
+  .main-inner .column-center-inner .section {
+    margin: 0 !important;
+  }
+  .column-left-inner {
+    padding: 16px 16px 0 16px !important;
+    border-top: 1px solid var(--evb-border-subtle);
+  }
+  .column-left-outer #BlogArchive1,
+  .column-left-outer #LinkList1 {
+    display: none !important;
+  }
+  body:not(.mobile) .post-outer {
+    padding: 18px 18px !important;
+  }
+}
+/*]]>*/</style>
   </head>
 
   <body expr:class='&quot;loading&quot; + data:blog.mobileClass'>
@@ -996,7 +2010,7 @@ body.mobile  {
       gapi.load(&quot;gapi.iframes:gapi.iframes.style.bubble&quot;, function() {
         if (gapi.iframes &amp;&amp; gapi.iframes.getContext) {
           gapi.iframes.getContext().openChild({
-              url: &#39;https://www.blogger.com/navbar/7548249351154149539?origin\x3dhttps://www.blogger.com&#39;,
+              url: &#39;https://www.blogger.com/navbar/7548249351154149539?origin\x3dhttp://localhost:80&#39;,
               where: document.getElementById(&quot;navbar-iframe-container&quot;),
               id: &quot;navbar-iframe&quot;
           });
@@ -1079,7 +2093,7 @@ head.appendChild(script);
   <span class='close-sidebar' onclick='toggleMobileMenu()'>&#215;</span>
   <h3>Navigation</h3>
   <ul id='mobilePageLinks'/>
-  <h3>My Links</h3>
+  <h3>Links</h3>
   <ul id='mobileSocialLinks'/>
   
   <h3 id='mobileArchiveTitle'>Archive</h3>
@@ -1098,15 +2112,15 @@ head.appendChild(script);
     <div class='fauxborder-right header-fauxborder-right'/>
     <div class='region-inner header-inner'>
       <b:section class='header' id='header' maxwidgets='1' name='Header' showaddelement='no'>
-        <b:widget id='Header1' locked='true' title='EricVB.com Personal Blog (Header)' type='Header'>
+        <b:widget id='Header1' locked='true' title='EricVB.com Personal Blog (Header)' type='Header' version='1'>
           <b:widget-settings>
-            <b:widget-setting name='displayUrl'/>
-            <b:widget-setting name='displayHeight'>0</b:widget-setting>
+            <b:widget-setting name='displayUrl'>https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgeW6x4wcZBRWNQo7X1QIfOzGryoEf_LR2VgMNlJPD2Ss_ZP8EYXN19-YrxkbHFKg7Y-BeHz7-sv793wiD9Kg1ql497MGJkrBEpFgHByqqYBUcLv6rSZWQ2PrIdqxWshfPRGGQRZnq6pXl_gQnwczYIR3chyheGSzojBoF05lnsrNA2iC-CwCsFRQhT1iHH/s1200/EricVB_GTA6_Header_Banner.jpg</b:widget-setting>
+            <b:widget-setting name='displayHeight'>354</b:widget-setting>
             <b:widget-setting name='sectionWidth'>-1</b:widget-setting>
-            <b:widget-setting name='useImage'>false</b:widget-setting>
+            <b:widget-setting name='useImage'>true</b:widget-setting>
             <b:widget-setting name='shrinkToFit'>false</b:widget-setting>
-            <b:widget-setting name='imagePlacement'>BEHIND</b:widget-setting>
-            <b:widget-setting name='displayWidth'>0</b:widget-setting>
+            <b:widget-setting name='imagePlacement'>REPLACE</b:widget-setting>
+            <b:widget-setting name='displayWidth'>1200</b:widget-setting>
           </b:widget-settings>
           <b:includable id='main'>
 
@@ -1120,7 +2134,7 @@ head.appendChild(script);
       This results in a margin-width's worth of pixels being cropped. If the
       user is not using shrink to fit then we expand the header.
       -->
-      <b:if cond='data:mobile'>
+      <b:if cond='false'>
         <div id='header-inner'>
           <div class='titlewrapper' style='background: transparent'>
             <h1 class='title' style='background: transparent; border-width: 0px'>
@@ -1168,6 +2182,15 @@ head.appendChild(script);
     <p class='description'><span><data:description/></span></p>
   </div>
 </b:includable>
+          <b:includable id='shrinkToFitStyle'>
+  <style type='text/css'>
+    .header-widget-img-shrink-to-fit {
+      max-width: 100%;
+      height: auto;
+      object-fit: scale-down;
+    }
+  </style>
+</b:includable>
           <b:includable id='title'>
   <b:tag cond='data:blog.url != data:blog.homepageUrl' expr:href='data:blog.homepageUrl' name='a'>
     <data:title/>
@@ -1195,7 +2218,7 @@ head.appendChild(script);
       <b:section class='tabs' id='crosscol' maxwidgets='1' name='Cross-Column' showaddelement='yes'>
         <b:widget id='PageList1' locked='false' title='Pages' type='PageList' version='1'>
           <b:widget-settings>
-            <b:widget-setting name='pageListJson'><![CDATA[{"8066450605014221443":{"href":"https://www.ericvb.com/p/about.html","position":2,"title":"About"},"2014691747255594312":{"href":"https://www.ericvb.com/p/lord.html","position":3,"title":"LoRD"},"link0":{"href":"https://www.ericvb.com/","position":0,"title":"Home"},"2542225000709286695":{"href":"https://www.ericvb.com/p/radio.html","position":1,"title":"Amateur Radio"}}]]></b:widget-setting>
+            <b:widget-setting name='pageListJson'><![CDATA[{"8066450605014221443":{"href":"https://www.ericvb.com/p/about.html","position":2,"title":"About"},"link0":{"href":"https://www.ericvb.com/","position":0,"title":"Home"},"2542225000709286695":{"href":"https://www.ericvb.com/p/radio.html","position":1,"title":"Amateur Radio"}}]]></b:widget-setting>
             <b:widget-setting name='homeTitle'>Home</b:widget-setting>
           </b:widget-settings>
           <b:includable id='main'>
@@ -1292,15 +2315,11 @@ head.appendChild(script);
             <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='1'>
               <b:widget-settings>
                 <b:widget-setting name='showDateHeader'>true</b:widget-setting>
-                <b:widget-setting name='style.textcolor'>#ffffff</b:widget-setting>
                 <b:widget-setting name='showShareButtons'>false</b:widget-setting>
                 <b:widget-setting name='authorLabel'>By</b:widget-setting>
                 <b:widget-setting name='showCommentLink'>true</b:widget-setting>
-                <b:widget-setting name='style.urlcolor'>#ffffff</b:widget-setting>
                 <b:widget-setting name='showAuthor'>false</b:widget-setting>
-                <b:widget-setting name='style.linkcolor'>#ffffff</b:widget-setting>
                 <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
-                <b:widget-setting name='style.bgcolor'>#ffffff</b:widget-setting>
                 <b:widget-setting name='reactionsLabel'/>
                 <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
                 <b:widget-setting name='style.layout'>1x1</b:widget-setting>
@@ -1309,7 +2328,6 @@ head.appendChild(script);
                 <b:widget-setting name='showTimestamp'>false</b:widget-setting>
                 <b:widget-setting name='postsPerAd'>1</b:widget-setting>
                 <b:widget-setting name='showBacklinks'>false</b:widget-setting>
-                <b:widget-setting name='style.bordercolor'>#ffffff</b:widget-setting>
                 <b:widget-setting name='showInlineAds'>false</b:widget-setting>
                 <b:widget-setting name='showReactions'>false</b:widget-setting>
               </b:widget-settings>
@@ -2260,6 +3278,45 @@ head.appendChild(script);
     <b:include name='quickedit'/>
   </b:includable>
         </b:widget>
+        <b:widget id='HTML2' locked='false' title='' type='HTML'>
+          <b:widget-settings>
+            <b:widget-setting name='content'><![CDATA[<style>
+.bmc-button-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1px 0;
+  width: 100%;
+}
+
+.bmc-button-container img {
+  height: 50px;
+  border-radius: 1px;
+  transition: transform 0.2s ease;
+  transform: scale(.75);
+}
+
+.bmc-button-container img:hover {
+  transform: scale(.80);
+}
+</style>
+
+<div class="bmc-button-container">
+<a href="https://www.buymeacoffee.com/vanberge"><img src="https://img.buymeacoffee.com/button-api/?text=I support the news!&emoji=🐮&slug=vanberge&button_colour=5F7FFF&font_colour=ffffff&font_family=Lato&outline_colour=000000&coffee_colour=FFDD00" /></a>
+</div>]]></b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+        </b:widget>
       </b:section>
     </div>
     </div>
@@ -2327,26 +3384,121 @@ function toggleMobileMenu() {
                 mobileSocial.appendChild(li);
             });
 			
-			// 3. Copy Archive (Clone the archive hierarchy)
-            var archiveWidget = document.getElementById('BlogArchive1_ArchiveList');
+			// 3. Build Complete Interactive Archive via Blogger JSON Feed (Every Year + Month + Post!)
             var mobileArchive = document.getElementById('mobileArchive');
-            if (archiveWidget && mobileArchive) {
-                mobileArchive.innerHTML = '<ul>' + archiveWidget.innerHTML + '</ul>';
-                
-                // NEW: Mercilessly delete Blogger's broken text from the arrows
-                var mobileToggles = mobileArchive.querySelectorAll('.toggle');
-                mobileToggles.forEach(function(t) { t.innerHTML = ''; });
-                
-                // Move post counts INSIDE the links so they share the background bubble
-                var postCounts = mobileArchive.querySelectorAll('.post-count');
-                postCounts.forEach(function(count) {
-                    var link = count.previousElementSibling;
-                    if (link && link.tagName === 'A') {
-                        link.appendChild(count);
+            if (mobileArchive) {
+                mobileArchive.innerHTML = '<div style="padding:10px 4px; font-size:13px; opacity:0.7;">Loading archive...</div>';
+                fetch('/feeds/posts/summary?alt=json&max-results=500')
+                    .then(function(res) { return res.json(); })
+                    .then(function(data) {
+                        var entries = (data && data.feed && data.feed.entry) ? data.feed.entry : [];
+                        if (!entries.length) {
+                            document.getElementById('mobileArchiveTitle').style.display = 'none';
+                            mobileArchive.innerHTML = '';
+                            return;
+                        }
+                        var monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+                        var yearsMap = {};
+                        var yearsOrder = [];
+
+                        entries.forEach(function(entry) {
+                            var pub = entry.published && entry.published.$t ? entry.published.$t : '';
+                            var yr = pub.substring(0, 4);
+                            var moIdx = parseInt(pub.substring(5, 7), 10) - 1;
+                            if (!yr || isNaN(moIdx) || moIdx < 0 || moIdx > 11) return;
+                            var moLabel = monthNames[moIdx] + ' ' + yr;
+                            var title = (entry.title && entry.title.$t) ? entry.title.$t : 'Untitled Post';
+                            var href = '#';
+                            if (entry.link) {
+                                for (var i = 0; i < entry.link.length; i++) {
+                                    if (entry.link[i].rel === 'alternate') {
+                                        href = entry.link[i].href;
+                                        break;
+                                    }
+                                }
+                            }
+                            if (!yearsMap[yr]) {
+                                yearsMap[yr] = { count: 0, monthsMap: {}, monthsOrder: [] };
+                                yearsOrder.push(yr);
+                            }
+                            yearsMap[yr].count++;
+                            if (!yearsMap[yr].monthsMap[moLabel]) {
+                                yearsMap[yr].monthsMap[moLabel] = [];
+                                yearsMap[yr].monthsOrder.push(moLabel);
+                            }
+                            yearsMap[yr].monthsMap[moLabel].push({ title: title, href: href });
+                        });
+
+                        var rootUl = document.createElement('ul');
+                        rootUl.className = 'evb-arch-list';
+
+                        yearsOrder.forEach(function(yr, yIdx) {
+                            var yObj = yearsMap[yr];
+                            var yLi = document.createElement('li');
+                            yLi.className = (yIdx === 0) ? 'evb-expanded' : 'evb-collapsed';
+
+                            var yRow = document.createElement('div');
+                            yRow.className = 'evb-arch-row';
+                            yRow.innerHTML = '<span class="evb-arch-left"><span class="evb-caret"><svg viewBox="0 0 10 10"><path d="M2.5 1.8 L8 5 L2.5 8.2 Z" fill="currentColor"/></svg></span><span>' + yr + '</span></span><span class="evb-count">(' + yObj.count + ')</span>';
+
+                            var mUl = document.createElement('ul');
+                            mUl.className = 'evb-arch-months';
+
+                            yObj.monthsOrder.forEach(function(moLabel, mIdx) {
+                                var posts = yObj.monthsMap[moLabel];
+                                var mLi = document.createElement('li');
+                                mLi.className = (yIdx === 0 && mIdx === 0) ? 'evb-expanded' : 'evb-collapsed';
+
+                                var mRow = document.createElement('div');
+                                mRow.className = 'evb-arch-row';
+                                mRow.innerHTML = '<span class="evb-arch-left"><span class="evb-caret"><svg viewBox="0 0 10 10"><path d="M2.5 1.8 L8 5 L2.5 8.2 Z" fill="currentColor"/></svg></span><span>' + moLabel + '</span></span><span class="evb-count">(' + posts.length + ')</span>';
+
+                                var pUl = document.createElement('ul');
+                                pUl.className = 'evb-arch-posts';
+
+                                posts.forEach(function(p) {
+                                    var pLi = document.createElement('li');
+                                    var a = document.createElement('a');
+                                    a.className = 'evb-post-item';
+                                    a.href = p.href;
+                                    a.textContent = p.title;
+                                    pLi.appendChild(a);
+                                    pUl.appendChild(pLi);
+                                });
+
+                                mLi.appendChild(mRow);
+                                mLi.appendChild(pUl);
+                                mUl.appendChild(mLi);
+                            });
+
+                            yLi.appendChild(yRow);
+                            yLi.appendChild(mUl);
+                            rootUl.appendChild(yLi);
+                        });
+
+                        mobileArchive.innerHTML = '';
+                        mobileArchive.appendChild(rootUl);
+                    })
+                    .catch(function() {
+                        mobileArchive.innerHTML = '';
+                        document.getElementById('mobileArchiveTitle').style.display = 'none';
+                    });
+
+                mobileArchive.addEventListener('click', function(e) {
+                    var row = e.target.closest('.evb-arch-row');
+                    if (!row) return;
+                    e.preventDefault();
+                    e.stopPropagation();
+                    var li = row.parentElement;
+                    if (!li) return;
+                    if (li.classList.contains('evb-expanded')) {
+                        li.classList.remove('evb-expanded');
+                        li.classList.add('evb-collapsed');
+                    } else {
+                        li.classList.remove('evb-collapsed');
+                        li.classList.add('evb-expanded');
                     }
                 });
-            } else if (mobileArchive) {
-                document.getElementById('mobileArchiveTitle').style.display = 'none';
             }
 
 			// 4. Copy Subscribe (Clone the HTML unordered list)
@@ -2358,76 +3510,6 @@ function toggleMobileMenu() {
                 document.getElementById('mobileSubscribeTitle').style.display = 'none';
             }
 
-			// 5. Make Archive Interactive (Event Delegation for dynamically loaded posts)
-            var mobileArchiveContainer = document.getElementById('mobileArchive');
-            if (mobileArchiveContainer) {
-                mobileArchiveContainer.addEventListener('click', function(e) {
-                    // Check if the click was on an arrow
-                    var toggle = e.target.closest('.toggle');
-                    if (!toggle) return; // If not an arrow, do nothing and let links work normally
-                    
-                    e.preventDefault();
-                    var parentLi = toggle.closest('li');
-                    var childUl = parentLi.querySelector('ul');
-                    
-                    if (parentLi.classList.contains('expanded')) {
-                        // Collapse it
-                        parentLi.classList.remove('expanded');
-                        parentLi.classList.add('collapsed');
-                        if (childUl) childUl.style.display = 'none';
-                    } else {
-                        // Expand it
-                        parentLi.classList.remove('collapsed');
-                        parentLi.classList.add('expanded');
-                        if (childUl) childUl.style.display = 'block';
-                        
-                        // --- FETCH OLDER POSTS IF EMPTY ---
-                        if (childUl && childUl.children.length === 0) {
-                            var linkElement = parentLi.querySelector('a.post-count-link');
-                            if (linkElement) {
-                                var linkHref = linkElement.getAttribute('href');
-                                var desktopLink = document.querySelector('#BlogArchive1_ArchiveList a.post-count-link[href="' + linkHref + '"]');
-                                
-                                if (desktopLink) {
-                                    var desktopLi = desktopLink.closest('li');
-                                    var desktopToggle = desktopLi.querySelector('.toggle');
-                                    var desktopUl = desktopLi.querySelector('ul');
-                                    
-                                    if (desktopToggle && desktopUl) {
-                                        childUl.innerHTML = '<li style="padding: 10px 15px; font-size: 13px; opacity: 0.6; margin-left: 15px;">Loading posts...</li>';
-                                        
-                                        desktopToggle.click(); // Trigger native Blogger fetch
-                                        
-                                        var checkInterval = setInterval(function() {
-                                            if (desktopUl.children.length > 0) {
-                                                clearInterval(checkInterval);
-                                                childUl.innerHTML = desktopUl.innerHTML;
-                                                
-                                                // NEW: Clean the broken text from newly fetched posts
-                                                var newToggles = childUl.querySelectorAll('.toggle');
-                                                newToggles.forEach(function(t) { t.innerHTML = ''; });
-                                                
-                                                // Run the post-count bubble fix on the freshly loaded posts
-                                                var newPostCounts = childUl.querySelectorAll('.post-count');
-                                                newPostCounts.forEach(function(count) {
-                                                    var link = count.previousElementSibling;
-                                                    if (link && link.tagName === 'A') {
-                                                        link.appendChild(count);
-                                                    }
-                                                });
-                                            }
-                                        }, 100);
-                                        
-                                        setTimeout(function() { clearInterval(checkInterval); }, 5000);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                });
-            }
-
-            
             // Clean up: Hide headers if no elements were found to populate them
             if (mobilePages.children.length === 0) {
                 var pagesHeader = mobilePages.previousElementSibling;
@@ -2444,6 +3526,91 @@ function toggleMobileMenu() {
         }
     }
 }
+//]]>
+</script>
+
+<script type='text/javascript'>
+//<![CDATA[
+document.addEventListener('DOMContentLoaded', function() {
+  var deskArch = document.getElementById('BlogArchive1_ArchiveList');
+  if (!deskArch) return;
+  fetch('/feeds/posts/summary?alt=json&max-results=500')
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      var entries = (data && data.feed && data.feed.entry) ? data.feed.entry : [];
+      if (!entries.length) return;
+      var monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      var yearsMap = {}, yearsOrder = [];
+      entries.forEach(function(entry) {
+        var pub = entry.published && entry.published.$t ? entry.published.$t : '';
+        var yr = pub.substring(0, 4);
+        var moIdx = parseInt(pub.substring(5, 7), 10) - 1;
+        if (!yr || isNaN(moIdx) || moIdx < 0 || moIdx > 11) return;
+        var moLabel = monthNames[moIdx] + ' ' + yr;
+        var title = (entry.title && entry.title.$t) ? entry.title.$t : 'Untitled Post';
+        var href = '#';
+        if (entry.link) {
+          for (var i = 0; i < entry.link.length; i++) {
+            if (entry.link[i].rel === 'alternate') { href = entry.link[i].href; break; }
+          }
+        }
+        if (!yearsMap[yr]) { yearsMap[yr] = { count: 0, monthsMap: {}, monthsOrder: [] }; yearsOrder.push(yr); }
+        yearsMap[yr].count++;
+        if (!yearsMap[yr].monthsMap[moLabel]) { yearsMap[yr].monthsMap[moLabel] = []; yearsMap[yr].monthsOrder.push(moLabel); }
+        yearsMap[yr].monthsMap[moLabel].push({ title: title, href: href });
+      });
+      var rootUl = document.createElement('ul');
+      rootUl.className = 'evb-arch-list';
+      yearsOrder.forEach(function(yr, yIdx) {
+        var yObj = yearsMap[yr];
+        var yLi = document.createElement('li');
+        yLi.className = (yIdx === 0) ? 'evb-expanded' : 'evb-collapsed';
+        var yRow = document.createElement('div');
+        yRow.className = 'evb-arch-row';
+        yRow.innerHTML = '<span class="evb-arch-left"><span class="evb-caret"><svg viewBox="0 0 10 10"><path d="M2.5 1.8 L8 5 L2.5 8.2 Z" fill="currentColor"/></svg></span><span>' + yr + '</span></span><span class="evb-count">(' + yObj.count + ')</span>';
+        var mUl = document.createElement('ul');
+        mUl.className = 'evb-arch-months';
+        yObj.monthsOrder.forEach(function(moLabel, mIdx) {
+          var posts = yObj.monthsMap[moLabel];
+          var mLi = document.createElement('li');
+          mLi.className = (yIdx === 0 && mIdx === 0) ? 'evb-expanded' : 'evb-collapsed';
+          var mRow = document.createElement('div');
+          mRow.className = 'evb-arch-row';
+          mRow.innerHTML = '<span class="evb-arch-left"><span class="evb-caret"><svg viewBox="0 0 10 10"><path d="M2.5 1.8 L8 5 L2.5 8.2 Z" fill="currentColor"/></svg></span><span>' + moLabel + '</span></span><span class="evb-count">(' + posts.length + ')</span>';
+          var pUl = document.createElement('ul');
+          pUl.className = 'evb-arch-posts';
+          posts.forEach(function(p) {
+            var pLi = document.createElement('li');
+            var a = document.createElement('a');
+            a.className = 'evb-post-item';
+            a.href = p.href;
+            a.textContent = p.title;
+            pLi.appendChild(a);
+            pUl.appendChild(pLi);
+          });
+          mLi.appendChild(mRow);
+          mLi.appendChild(pUl);
+          mUl.appendChild(mLi);
+        });
+        yLi.appendChild(yRow);
+        yLi.appendChild(mUl);
+        rootUl.appendChild(yLi);
+      });
+      deskArch.innerHTML = '';
+      deskArch.appendChild(rootUl);
+      deskArch.addEventListener('click', function(e) {
+        var row = e.target.closest('.evb-arch-row');
+        if (!row) return;
+        e.preventDefault();
+        e.stopPropagation();
+        var li = row.parentElement;
+        if (!li) return;
+        li.classList.toggle('evb-expanded');
+        li.classList.toggle('evb-collapsed');
+      });
+    })
+    .catch(function() {});
+});
 //]]>
 </script>
 </body>
@@ -2488,45 +3655,6 @@ function toggleMobileMenu() {
 </macro:includable>
 
 <b:section-contents id='sidebar-left-1'>
-  <b:widget id='HTML2' locked='false' title='' type='HTML'>
-    <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<style>
-.bmc-button-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 1px 0;
-  width: 100%;
-}
-
-.bmc-button-container img {
-  height: 50px;
-  border-radius: 1px;
-  transition: transform 0.2s ease;
-  transform: scale(.75);
-}
-
-.bmc-button-container img:hover {
-  transform: scale(.80);
-}
-</style>
-
-<div class="bmc-button-container">
-<a href="https://www.buymeacoffee.com/vanberge"><img src="https://img.buymeacoffee.com/button-api/?text=I support the news!&emoji=🐮&slug=vanberge&button_colour=5F7FFF&font_colour=ffffff&font_family=Lato&outline_colour=000000&coffee_colour=FFDD00" /></a>
-</div>]]></b:widget-setting>
-    </b:widget-settings>
-    <b:includable id='main'>
-  <!-- only display title if it's non-empty -->
-  <b:if cond='data:title != &quot;&quot;'>
-    <h2 class='title'><data:title/></h2>
-  </b:if>
-  <div class='widget-content'>
-    <data:content/>
-  </div>
-
-  <b:include name='quickedit'/>
-</b:includable>
-  </b:widget>
   <b:widget id='BlogSearch1' locked='false' title='Site Search' type='BlogSearch'>
     <b:includable id='main'>
     <!-- only display title if it's non-empty -->
@@ -2575,7 +3703,9 @@ function toggleMobileMenu() {
   </b:widget>
   <b:widget id='LinkList1' locked='false' mobile='yes' title='Links' type='LinkList'>
     <b:widget-settings>
+      <b:widget-setting name='text-8'>Me on Github</b:widget-setting>
       <b:widget-setting name='link-7'>https://github.com/vanberge</b:widget-setting>
+      <b:widget-setting name='link-8'>https://github.com/vanberge</b:widget-setting>
       <b:widget-setting name='link-5'>https://bsky.app/profile/vanberge.ericvb.com</b:widget-setting>
       <b:widget-setting name='link-6'>https://www.linkedin.com/in/ericvanbergen/</b:widget-setting>
       <b:widget-setting name='link-3'>https://www.qrz.com/db/KF8GNZ</b:widget-setting>
