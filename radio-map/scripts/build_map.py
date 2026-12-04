@@ -421,7 +421,7 @@ EMBED_JS_TEMPLATE = r"""/* KF8GNZ Live World Contacts Map Widget — Auto-synced
     var st = document.createElement('style');
     st.id = STYLE_ID;
     st.textContent = [
-      '.km-wrap{margin:22px 0;background:#11101d;border:1px solid rgba(0,229,255,0.28);border-radius:14px;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,0.45);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#e4e6ef;}',
+      '.km-wrap{margin:22px 0;background:#11101d;border:1px solid rgba(0,229,255,0.28);border-radius:14px;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,0.45);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#e4e6ef;text-align:left;text-indent:0;}',
       '.km-wrap *{box-sizing:border-box;}',
       '.km-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;background:#0b0a14;border-bottom:1px solid rgba(255,255,255,0.08);}',
       '.km-title{font-size:16px;font-weight:800;color:#fff;letter-spacing:0.4px;margin:0;}',
@@ -869,7 +869,7 @@ def render_qrz_css_widget(geo: dict, qsos: list[list], stats: dict, out_path: Pa
     css_rules = [
         "*{box-sizing:border-box;}",
         "html,body{margin:0;padding:0;background:#11101d;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#e4e6ef;overflow:hidden;}",
-        ".qw-root{position:relative;background:#11101d;border:1px solid rgba(0,229,255,0.32);border-radius:12px;overflow:hidden;}",
+        ".qw-root{position:relative;background:#11101d;border:1px solid rgba(0,229,255,0.32);border-radius:12px;overflow:hidden;text-align:left;text-indent:0;}",
         ".qw-radio{position:absolute;opacity:0;pointer-events:none;width:0;height:0;}",
         ".qw-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:11px 15px;background:#0b0a14;border-bottom:1px solid rgba(255,255,255,0.08);}",
         ".qw-title{font-size:15px;font-weight:800;color:#fff;letter-spacing:0.4px;margin:0;}",
