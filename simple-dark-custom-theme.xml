@@ -39,12 +39,12 @@ URL:      www.blogger.com
    <Group description="Blog Title" selector=".header h1">
      <Variable name="header.font" description="Font" type="font"
          default="normal normal 60px Arial, Tahoma, Helvetica, FreeSans, sans-serif" value="normal normal 50px Roboto"/>
-     <Variable name="header.text.color" description="Title Color" type="color" default="#3399bb" value="#ffffff"/>
+     <Variable name="header.text.color" description="Title Color" type="color" default="#3399bb"  value="#ffffff"/>
    </Group>
 
    <Group description="Blog Description" selector=".header .description">
      <Variable name="description.text.color" description="Description Color" type="color"
-         default="#777777" value="#aaaaaa"/>
+         default="#777777"  value="#aaaaaa"/>
    </Group>
 
    <Group description="Tabs Text" selector=".tabs-inner .widget li a">
@@ -161,7 +161,7 @@ URL:      www.blogger.com
    <Variable name="mobile.background.overlay" description="Mobile Background Overlay" type="string"
        default="transparent none repeat scroll top left" value="transparent none repeat scroll top left"/>
    <Variable name="mobile.background.size" description="Mobile Background Size" type="string" default="auto" value="auto"/>
-   <Variable name="mobile.button.color" description="Mobile Button Color" type="color" default="#ffffff" value="#ffffff"/>
+   <Variable name="mobile.button.color" description="Mobile Button Color" type="color" default="#ffffff"  value="#ffffff"/>
 
    <Variable name="startSide" description="Side where text starts in blog language" type="automatic" default="left"/>
    <Variable name="endSide" description="Side where text ends in blog language" type="automatic" default="right"/>
@@ -1075,6 +1075,114 @@ body {
 
 .tabs-inner {
   padding: 0 20px !important;
+}
+
+body:not(.mobile) .region-inner.tabs-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.region-inner.tabs-inner #crosscol-overflow {
+  display: none !important;
+}
+
+.evb-nav-bmc {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 5px 0;
+}
+
+a.evb-bmc-opt2,
+a.evb-bmc-opt2:link,
+a.evb-bmc-opt2:visited {
+  display: inline-flex;
+  align-items: stretch;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 42, 133, 0.48);
+  overflow: hidden;
+  text-decoration: none !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+a.evb-bmc-opt2:hover {
+  border-color: var(--evb-pink) !important;
+  text-decoration: none !important;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 16px rgba(255, 42, 133, 0.3);
+}
+
+.evb-bmc-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  background: var(--evb-bg-card);
+  color: #e4e6ef !important;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+a.evb-bmc-opt2:hover .evb-bmc-left {
+  background: rgba(255, 42, 133, 0.16);
+  color: #ffffff !important;
+}
+
+.evb-bmc-right {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 9px;
+  background: rgba(255, 42, 133, 0.22);
+  border-left: 1px solid rgba(255, 42, 133, 0.36);
+  color: #ffffff !important;
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.evb-bmc-heart-icon {
+  color: var(--evb-pink);
+  font-size: 10.5px;
+  transition: color 0.18s ease;
+}
+
+a.evb-bmc-opt2:hover .evb-bmc-heart-icon {
+  color: var(--evb-cyan);
+}
+
+#mobileSubscribe {
+  margin-bottom: 18px !important;
+}
+
+.evb-drawer-bmc {
+  padding: 4px 0 36px 0;
+}
+
+.evb-drawer-bmc a.evb-bmc-opt2 {
+  width: 100%;
+  height: 38px;
+  border-radius: 10px;
+}
+
+.evb-drawer-bmc .evb-bmc-left {
+  flex: 1;
+  background: var(--evb-bg-outer);
+  font-size: 13.5px;
+  padding: 0 14px;
+}
+
+.evb-drawer-bmc .evb-bmc-right {
+  padding: 0 12px;
+  font-size: 10.5px;
 }
 
 .tabs-inner .section:first-child,
@@ -2010,7 +2118,7 @@ input.gsc-search-button:hover {
       gapi.load(&quot;gapi.iframes:gapi.iframes.style.bubble&quot;, function() {
         if (gapi.iframes &amp;&amp; gapi.iframes.getContext) {
           gapi.iframes.getContext().openChild({
-              url: &#39;https://www.blogger.com/navbar/7548249351154149539?origin\x3dhttp://localhost:80&#39;,
+              url: &#39;https://www.blogger.com/navbar/7548249351154149539?origin\x3dhttps://www.blogger.com&#39;,
               where: document.getElementById(&quot;navbar-iframe-container&quot;),
               id: &quot;navbar-iframe&quot;
           });
@@ -2101,6 +2209,12 @@ head.appendChild(script);
   
   <h3 id='mobileSubscribeTitle'>Subscribe</h3>
   <ul id='mobileSubscribe'/>
+  <div class='evb-drawer-bmc'>
+    <a class='evb-bmc-opt2' href='https://www.buymeacoffee.com/vanberge' rel='noopener noreferrer' target='_blank'>
+      <span class='evb-bmc-left'>&#128046; I support the news!</span>
+      <span class='evb-bmc-right'><span class='evb-bmc-heart-icon'>&#9829;</span><span>1</span></span>
+    </a>
+  </div>
 </div>
     <header>
     <div class='header-outer'>
@@ -2112,7 +2226,7 @@ head.appendChild(script);
     <div class='fauxborder-right header-fauxborder-right'/>
     <div class='region-inner header-inner'>
       <b:section class='header' id='header' maxwidgets='1' name='Header' showaddelement='no'>
-        <b:widget id='Header1' locked='true' title='EricVB.com Personal Blog (Header)' type='Header' version='1'>
+        <b:widget id='Header1' locked='true' title='EricVB.com Personal Blog (Header)' type='Header'>
           <b:widget-settings>
             <b:widget-setting name='displayUrl'>https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgeW6x4wcZBRWNQo7X1QIfOzGryoEf_LR2VgMNlJPD2Ss_ZP8EYXN19-YrxkbHFKg7Y-BeHz7-sv793wiD9Kg1ql497MGJkrBEpFgHByqqYBUcLv6rSZWQ2PrIdqxWshfPRGGQRZnq6pXl_gQnwczYIR3chyheGSzojBoF05lnsrNA2iC-CwCsFRQhT1iHH/s1200/EricVB_GTA6_Header_Banner.jpg</b:widget-setting>
             <b:widget-setting name='displayHeight'>354</b:widget-setting>
@@ -2182,15 +2296,6 @@ head.appendChild(script);
     <p class='description'><span><data:description/></span></p>
   </div>
 </b:includable>
-          <b:includable id='shrinkToFitStyle'>
-  <style type='text/css'>
-    .header-widget-img-shrink-to-fit {
-      max-width: 100%;
-      height: auto;
-      object-fit: scale-down;
-    }
-  </style>
-</b:includable>
           <b:includable id='title'>
   <b:tag cond='data:blog.url != data:blog.homepageUrl' expr:href='data:blog.homepageUrl' name='a'>
     <data:title/>
@@ -2238,6 +2343,12 @@ head.appendChild(script);
         </b:widget>
       </b:section>
       <b:section class='tabs' id='crosscol-overflow' name='Cross-Column 2' showaddelement='no'/>
+      <div class='evb-nav-bmc'>
+        <a class='evb-bmc-opt2' href='https://www.buymeacoffee.com/vanberge' rel='noopener noreferrer' target='_blank'>
+          <span class='evb-bmc-left'>&#128046; I support the news!</span>
+          <span class='evb-bmc-right'><span class='evb-bmc-heart-icon'>&#9829;</span><span>1</span></span>
+        </a>
+      </div>
     </div>
     </div>
     <div class='tabs-cap-bottom cap-bottom'>
@@ -2315,11 +2426,15 @@ head.appendChild(script);
             <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='1'>
               <b:widget-settings>
                 <b:widget-setting name='showDateHeader'>true</b:widget-setting>
+                <b:widget-setting name='style.textcolor'>#ffffff</b:widget-setting>
                 <b:widget-setting name='showShareButtons'>false</b:widget-setting>
                 <b:widget-setting name='authorLabel'>By</b:widget-setting>
                 <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+                <b:widget-setting name='style.urlcolor'>#ffffff</b:widget-setting>
                 <b:widget-setting name='showAuthor'>false</b:widget-setting>
+                <b:widget-setting name='style.linkcolor'>#ffffff</b:widget-setting>
                 <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+                <b:widget-setting name='style.bgcolor'>#ffffff</b:widget-setting>
                 <b:widget-setting name='reactionsLabel'/>
                 <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
                 <b:widget-setting name='style.layout'>1x1</b:widget-setting>
@@ -2328,6 +2443,7 @@ head.appendChild(script);
                 <b:widget-setting name='showTimestamp'>false</b:widget-setting>
                 <b:widget-setting name='postsPerAd'>1</b:widget-setting>
                 <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+                <b:widget-setting name='style.bordercolor'>#ffffff</b:widget-setting>
                 <b:widget-setting name='showInlineAds'>false</b:widget-setting>
                 <b:widget-setting name='showReactions'>false</b:widget-setting>
               </b:widget-settings>
@@ -3278,45 +3394,6 @@ head.appendChild(script);
     <b:include name='quickedit'/>
   </b:includable>
         </b:widget>
-        <b:widget id='HTML2' locked='false' title='' type='HTML'>
-          <b:widget-settings>
-            <b:widget-setting name='content'><![CDATA[<style>
-.bmc-button-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 1px 0;
-  width: 100%;
-}
-
-.bmc-button-container img {
-  height: 50px;
-  border-radius: 1px;
-  transition: transform 0.2s ease;
-  transform: scale(.75);
-}
-
-.bmc-button-container img:hover {
-  transform: scale(.80);
-}
-</style>
-
-<div class="bmc-button-container">
-<a href="https://www.buymeacoffee.com/vanberge"><img src="https://img.buymeacoffee.com/button-api/?text=I support the news!&emoji=🐮&slug=vanberge&button_colour=5F7FFF&font_colour=ffffff&font_family=Lato&outline_colour=000000&coffee_colour=FFDD00" /></a>
-</div>]]></b:widget-setting>
-          </b:widget-settings>
-          <b:includable id='main'>
-  <!-- only display title if it's non-empty -->
-  <b:if cond='data:title != &quot;&quot;'>
-    <h2 class='title'><data:title/></h2>
-  </b:if>
-  <div class='widget-content'>
-    <data:content/>
-  </div>
-
-  <b:include name='quickedit'/>
-</b:includable>
-        </b:widget>
       </b:section>
     </div>
     </div>
@@ -3703,9 +3780,7 @@ document.addEventListener('DOMContentLoaded', function() {
   </b:widget>
   <b:widget id='LinkList1' locked='false' mobile='yes' title='Links' type='LinkList'>
     <b:widget-settings>
-      <b:widget-setting name='text-8'>Me on Github</b:widget-setting>
       <b:widget-setting name='link-7'>https://github.com/vanberge</b:widget-setting>
-      <b:widget-setting name='link-8'>https://github.com/vanberge</b:widget-setting>
       <b:widget-setting name='link-5'>https://bsky.app/profile/vanberge.ericvb.com</b:widget-setting>
       <b:widget-setting name='link-6'>https://www.linkedin.com/in/ericvanbergen/</b:widget-setting>
       <b:widget-setting name='link-3'>https://www.qrz.com/db/KF8GNZ</b:widget-setting>
