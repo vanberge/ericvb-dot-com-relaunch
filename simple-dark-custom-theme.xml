@@ -1292,7 +1292,44 @@ h3.post-title a:hover {
 
 .post-body {
   color: var(--evb-text);
+  font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   font-size: 15.5px !important;
+  line-height: 1.7 !important;
+}
+
+/* Unify post typography across legacy Blogger and Google Docs pastes without editing old posts */
+.post-body p,
+.post-body li,
+.post-body blockquote,
+.post-body span,
+.post-body div {
+  font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+.post-body p[style*="font-family"],
+.post-body li[style*="font-family"],
+.post-body span[style*="font-family"] {
+  font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif !important;
+}
+
+.post-body span[style*="font-size: small"],
+.post-body span[style*="font-size:small"],
+.post-body span[style*="font-size: medium"],
+.post-body span[style*="font-size:medium"],
+.post-body span[style*="11pt"],
+.post-body span[style*="12pt"],
+.post-body p[style*="font-size: small"],
+.post-body p[style*="font-size: medium"],
+.post-body li[style*="font-size: small"],
+.post-body li[style*="font-size: medium"] {
+  font-size: 15.5px !important;
+}
+
+.post-body p,
+.post-body li,
+.post-body p[style*="line-height"],
+.post-body li[style*="line-height"],
+.post-body span[style*="line-height"] {
   line-height: 1.7 !important;
 }
 
@@ -1320,11 +1357,11 @@ h3.post-title a:hover {
   border-radius: 0 8px 8px 0;
 }
 
-.post-body pre, .post-body code {
+.post-body pre, .post-body code, .post-body pre span, .post-body code span {
   background: #0d0c16;
   border: 1px solid rgba(0, 229, 255, 0.2);
   border-radius: 6px;
-  font-family: Consolas, Monaco, monospace;
+  font-family: Consolas, Monaco, monospace !important;
 }
 
 .post-footer {
