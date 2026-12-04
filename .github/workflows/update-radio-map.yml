@@ -7,8 +7,9 @@ on:
       - "radio-map/**"
       - ".github/workflows/update-radio-map.yml"
   schedule:
-    # Automatically syncs from QRZ Logbook API every 6 hours (when QRZ_LOGBOOK_API_KEY secret is set)
-    - cron: "15 */6 * * *"
+    # Once daily at 03:23 UTC (10:23 PM EST / 11:23 PM EDT).
+    # Using an odd off-minute (:23) avoids GitHub's :00/:15/:30 cron queue spikes where free-tier jobs get dropped.
+    - cron: "23 3 * * *"
   workflow_dispatch:
 
 permissions:

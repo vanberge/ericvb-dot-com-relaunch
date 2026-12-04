@@ -27,7 +27,7 @@ Source repository for **[EricVB.com](https://www.ericvb.com/)** (`simple-dark-cu
   2. Go to **Settings → Secrets and variables → Actions → New repository secret**:
      - **Name:** `QRZ_LOGBOOK_API_KEY`
      - **Secret:** *(paste your QRZ Logbook API key)*
-  3. GitHub Actions will automatically pull new QSOs & confirmations every 6 hours (or immediately anytime you click **Actions → Sync & Deploy KF8GNZ Live Contacts Map → Run workflow**).
+  3. GitHub Actions will automatically pull new QSOs & confirmations once a night around **10:23 PM EST** (`23 3 * * *` UTC — or immediately anytime you click **Actions → Sync & Deploy KF8GNZ Live Contacts Map → Run workflow**).
 - **Manual ADIF Upload Mode:**
   - Upload/drop any fresh `.adi` export from QRZ or `WSJT-X` into [`radio-map/logbook/`](./radio-map/logbook/) (no renaming required—`build_map.py` automatically picks the newest `.adi` file!).
 
