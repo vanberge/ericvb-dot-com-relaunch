@@ -1722,6 +1722,27 @@ input.gsc-search-button:hover {
 }
 
 /* Pager and Popular Posts Cards */
+body:not(.mobile) #blog-pager,
+body:not(.mobile) .blog-pager {
+  overflow: visible !important;
+  padding: 8px 4px !important;
+  margin: 16px 0 20px 0 !important;
+  height: auto !important;
+  line-height: normal !important;
+}
+
+body:not(.mobile) #blog-pager::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+body:not(.mobile) #blog-pager-older-link,
+body:not(.mobile) #blog-pager-newer-link {
+  overflow: visible !important;
+  line-height: normal !important;
+}
+
 .blog-pager-older-link, .home-link, .blog-pager-newer-link {
   display: inline-block;
   background: var(--evb-bg-card) !important;

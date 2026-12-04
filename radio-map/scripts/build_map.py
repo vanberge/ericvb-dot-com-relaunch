@@ -1197,6 +1197,10 @@ def main() -> None:
 
     DIST_DIR.mkdir(parents=True, exist_ok=True)
     (PAGES_ROOT / ".nojekyll").write_text("", encoding="utf-8")
+    for img_name in ("KF8GNZ_GTA6_QSL_Grid.jpg", "KF8GNZ_GTA6_Hero_Banner.jpg"):
+        src_img = REPO_ROOT / img_name
+        if src_img.exists():
+            shutil.copyfile(src_img, PAGES_ROOT / img_name)
     (PAGES_ROOT / "index.html").write_text(
         '<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=./radio-map/"><title>KF8GNZ Radio Map</title></head><body><a href="./radio-map/">Open KF8GNZ Live World Contacts Map</a></body></html>\n',
         encoding="utf-8",
