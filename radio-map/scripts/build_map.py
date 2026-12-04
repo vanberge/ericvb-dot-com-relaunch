@@ -126,7 +126,7 @@ def fetch_qrz_adif_if_configured() -> None:
             ADI_PATH.parent.mkdir(parents=True, exist_ok=True)
             header = (
                 f"QRZLogbook API sync for kf8gnz\n"
-                f"Generated: {dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')}\n"
+                f"Records: {len(seen_ids)}\n"
                 f"<ADIF_VER:5>3.1.4\n<PROGRAMID:13>KF8GNZMapSync\n<eoh>\n"
             )
             ADI_PATH.write_text(header + "\n\n".join(chunks) + "\n", encoding="utf-8")
@@ -812,6 +812,287 @@ def resolve_latest_adi() -> Path:
     return chosen
 
 
+def render_qrz_css_widget(geo: dict, qsos: list[list], stats: dict, out_path: Path) -> None:
+    """
+    Generate a 100% Zero-JavaScript (Pure HTML5 + CSS3 + Inline SVG) interactive map widget
+    (`qrz-widget.html`) specifically engineered to run inside QRZ.com's scriptless
+    `<iframe id="biodata" sandbox="allow-popups ... allow-same-origin">` (where `allow-scripts` is omitted).
+
+    Features working with ZERO JavaScript:
+      - Filter pills (`:checked` radio inputs): All, Confirmed ★, DX Only, plus Continent filters
+      - Smooth Region Zoom presets (`:checked` CSS transform transitions): World, NA, EU, SA, AF, OC, AS
+      - Hover arc/grid highlight + live bottom QSO readout HUD (`:hover` + CSS `:has()` + `<title>` fallback)
+      - Clickable QSO arcs opening the worked callsign on QRZ (`target="_blank"` via `allow-popups`)
+    """
+    W, H = 1200, 480
+    lons = [q[8] for q in qsos] + [HOME["lon"]]
+    lon_min = min(-144.0, min(lons) - 14.0)
+    lon_max = max(58.0, max(lons) + 16.0)
+    lat_min, lat_max = -58.0, 76.0
+
+    def proj(lon: float, lat: float) -> tuple[float, float]:
+        x = (lon - lon_min) / (lon_max - lon_min) * W
+        y = (lat_max - lat) / (lat_max - lat_min) * H
+        return (round(x, 1), round(y, 1))
+
+    def zoom_css(lon_c: float, lat_c: float, scale: float) -> str:
+        fx = (lon_c - lon_min) / (lon_max - lon_min) * 100.0
+        fy = (lat_max - lat_c) / (lat_max - lat_min) * 100.0
+        tx = max(100.0 * (1.0 - scale), min(0.0, 50.0 - scale * fx))
+        ty = max(100.0 * (1.0 - scale), min(0.0, 50.0 - scale * fy))
+        return f"translate({tx:.2f}%, {ty:.2f}%) scale({scale:.2f})"
+
+    esc = html.escape
+    cont_labels = {
+        "AF": "Africa",
+        "SA": "South America",
+        "EU": "Europe",
+        "NA": "North America",
+        "OC": "Oceania",
+        "AS": "Asia",
+    }
+    active_conts = [c for c in ("AF", "SA", "EU", "NA", "OC", "AS") if stats["by_continent"].get(c, 0) > 0]
+
+    zoom_presets = [
+        ("world", "World", "translate(0%, 0%) scale(1)"),
+        ("na", "NA", zoom_css(-96.0, 35.0, 2.25)),
+        ("eu", "EU", zoom_css(6.0, 49.0, 3.15)),
+        ("sa", "SA", zoom_css(-60.0, -18.0, 2.05)),
+        ("af", "AF", zoom_css(12.0, -4.0, 2.05)),
+    ]
+    if stats["by_continent"].get("OC", 0) > 0:
+        zoom_presets.append(("oc", "OC", zoom_css(150.0, -22.0, 2.4)))
+    if stats["by_continent"].get("AS", 0) > 0:
+        zoom_presets.append(("as", "AS", zoom_css(115.0, 34.0, 2.4)))
+
+    # Dynamic CSS rules for filters, zoom presets, and :has() hover HUD readouts
+    css_rules = [
+        "*{box-sizing:border-box;}",
+        "html,body{margin:0;padding:0;background:#11101d;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#e4e6ef;overflow:hidden;}",
+        ".qw-root{position:relative;background:#11101d;border:1px solid rgba(0,229,255,0.32);border-radius:12px;overflow:hidden;}",
+        ".qw-radio{position:absolute;opacity:0;pointer-events:none;width:0;height:0;}",
+        ".qw-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:11px 15px;background:#0b0a14;border-bottom:1px solid rgba(255,255,255,0.08);}",
+        ".qw-title{font-size:15px;font-weight:800;color:#fff;letter-spacing:0.4px;margin:0;}",
+        ".qw-sub{font-size:11.5px;color:#00e5ff;margin:2px 0 0 0;}",
+        ".qw-ext{color:#ff6eb4;text-decoration:none;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;border:1px solid rgba(255,42,133,0.45);background:rgba(255,42,133,0.14);}",
+        ".qw-ext:hover{background:rgba(255,42,133,0.28);color:#fff;}",
+        ".qw-pills{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:8px 15px;background:#131122;border-bottom:1px solid rgba(255,255,255,0.06);}",
+        ".qw-fgrp{display:flex;flex-wrap:wrap;gap:5px;}",
+        ".qw-btn{display:inline-block;background:#0b0a14;color:#cbd5e1;border:1px solid rgba(255,255,255,0.11);border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:600;cursor:pointer;user-select:none;transition:0.15s;}",
+        ".qw-btn:hover{border-color:rgba(255,42,133,0.6);color:#fff;background:rgba(255,42,133,0.14);}",
+        ".qw-stage{position:relative;width:100%;height:360px;background:#090a14;overflow:hidden;}",
+        "@media(max-width:640px){.qw-stage{height:250px;}}",
+        ".qw-pan{width:100%;height:100%;transform-origin:0 0;transition:transform 0.36s cubic-bezier(0.22,1,0.36,1);}",
+        ".qw-pan svg{width:100%;height:100%;display:block;}",
+        ".qw-zoombar{position:absolute;top:9px;right:10px;display:flex;gap:4px;background:rgba(11,10,20,0.86);padding:4px;border-radius:9px;border:1px solid rgba(0,229,255,0.28);z-index:5;}",
+        ".qw-zbtn{display:inline-block;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:700;color:#cbd5e1;cursor:pointer;user-select:none;transition:0.15s;}",
+        ".qw-zbtn:hover{color:#fff;background:rgba(255,42,133,0.22);}",
+        ".qso{cursor:pointer;}",
+        ".qso .arc-hit{pointer-events:stroke;}",
+        ".qso:hover .arc-core{stroke:#ffffff !important;stroke-width:3.2 !important;}",
+        ".qso:hover .arc-glow{stroke:rgba(255,255,255,0.38) !important;stroke-width:7 !important;}",
+        ".qso:hover .grid-box{stroke:#ffffff !important;stroke-width:2.4 !important;fill:rgba(255,255,255,0.28) !important;}",
+        ".qso:hover .end-dot{r:5.2;fill:#ffffff !important;}",
+        ".qw-hud{min-height:38px;padding:8px 15px;background:#0b0a14;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;color:#cbd5e1;display:flex;align-items:center;}",
+        ".hud-item{display:none;width:100%;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;}",
+        ".hud-default{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;color:#9ca3af;}",
+        ".qw-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;padding:10px 15px;background:#131122;border-top:1px solid rgba(255,255,255,0.06);}",
+        "@media(max-width:640px){.qw-stats{grid-template-columns:repeat(3,minmax(0,1fr));}}",
+        ".qw-stat{background:#0b0a14;border:1px solid rgba(255,255,255,0.07);border-radius:9px;padding:7px 8px;text-align:center;}",
+        ".qw-val{font-size:16.5px;font-weight:800;color:#00e5ff;line-height:1.2;}",
+        ".qw-lbl{font-size:10px;text-transform:uppercase;letter-spacing:0.5px;color:#9ca3af;margin-top:2px;}",
+        "#kf-all:checked ~ .qw-pills label[for='kf-all'],"
+        "#kf-conf:checked ~ .qw-pills label[for='kf-conf'],"
+        "#kf-dx:checked ~ .qw-pills label[for='kf-dx']"
+        + "".join(f",#kf-{c}:checked ~ .qw-pills label[for='kf-{c}']" for c in active_conts)
+        + "{background:rgba(255,42,133,0.24);border-color:#ff2a85;color:#fff;}",
+        "#kf-conf:checked ~ .qw-stage .qso.conf-0{display:none;}",
+        "#kf-dx:checked ~ .qw-stage .qso.dx-0{display:none;}",
+    ]
+    for c in active_conts:
+        css_rules.append(f"#kf-{c}:checked ~ .qw-stage .qso:not(.cont-{c}){{display:none;}}")
+
+    for z_id, _, z_tf in zoom_presets:
+        css_rules.append(f"#kz-{z_id}:checked ~ .qw-stage .qw-zoombar label[for='kz-{z_id}']{{background:#ff2a85;color:#fff;}}")
+        css_rules.append(f"#kz-{z_id}:checked ~ .qw-stage .qw-pan{{transform:{z_tf};}}")
+
+    # CSS :has() hover readout rules (compact batched selector for default hide + per-QSO flex reveal)
+    if qsos:
+        css_rules.append(".qw-root:has(.qso:hover) .hud-default{display:none;}")
+        for i in range(len(qsos)):
+            css_rules.append(f".qw-root:has(#q{i}:hover) #h{i}{{display:flex;}}")
+
+    # Build inline SVG map
+    svg_parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid meet">',
+        f'<rect width="{W}" height="{H}" fill="#090a14"/>',
+    ]
+    for lon in range(-180, 181, 20):
+        if lon_min <= lon <= lon_max:
+            x0, y0 = proj(lon, lat_max)
+            x1, y1 = proj(lon, lat_min)
+            svg_parts.append(f'<line x1="{x0}" y1="{y0}" x2="{x1}" y2="{y1}" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>')
+    for lat in range(-50, 71, 10):
+        x0, y0 = proj(lon_min, lat)
+        x1, y1 = proj(lon_max, lat)
+        col = "rgba(0,229,255,0.24)" if lat == 0 else "rgba(255,255,255,0.045)"
+        svg_parts.append(f'<line x1="{x0}" y1="{y0}" x2="{x1}" y2="{y1}" stroke="{col}" stroke-width="1"/>')
+
+    for ring in geo["c"]:
+        pts = " ".join(f"{proj(p[0], p[1])[0]},{proj(p[0], p[1])[1]}" for p in ring)
+        svg_parts.append(f'<polygon points="{pts}" fill="#171a2e" stroke="rgba(92,106,160,0.55)" stroke-width="0.85"/>')
+    for ring in geo["s"]:
+        pts = " ".join(f"{proj(p[0], p[1])[0]},{proj(p[0], p[1])[1]}" for p in ring)
+        svg_parts.append(f'<polyline points="{pts}" fill="none" stroke="rgba(110,125,180,0.28)" stroke-width="0.65"/>')
+    for ring in geo["l"]:
+        pts = " ".join(f"{proj(p[0], p[1])[0]},{proj(p[0], p[1])[1]}" for p in ring)
+        svg_parts.append(f'<polygon points="{pts}" fill="#090a14" stroke="rgba(92,106,160,0.5)" stroke-width="0.8"/>')
+
+    hud_items: list[str] = []
+    # Order so pending draw first, confirmed draw on top
+    ordered_indices = [i for i, q in enumerate(qsos) if not q[11]] + [i for i, q in enumerate(qsos) if q[11]]
+
+    for i in ordered_indices:
+        q = qsos[i]
+        call, grid, country, state, cont, lat0, lon0, glat, glon, mi, km, conf, date_s, rst_s, rst_r, band, mode = q
+        is_dx = 1 if country != "United States" else 0
+        gx0, gy0 = proj(lon0, lat0 + 1)
+        gx1, gy1 = proj(lon0 + 2, lat0)
+        gw, gh = round(max(3.5, gx1 - gx0), 1), round(max(2.8, gy1 - gy0), 1)
+        g_fill = "rgba(0,229,255,0.26)" if conf else "rgba(255,77,141,0.26)"
+        g_stroke = "#00e5ff" if conf else "#ff4d8d"
+        a_glow = "rgba(0,229,255,0.16)" if conf else "rgba(255,77,141,0.15)"
+        a_core = "rgba(0,229,255,0.68)" if conf else "rgba(255,77,141,0.62)"
+
+        pts_ll = gc_points(HOME["lat"], HOME["lon"], glat, glon, steps=40)
+        segs: list[list[tuple[float, float]]] = [[]]
+        prev_lon = None
+        for plon, plat in pts_ll:
+            if prev_lon is not None and abs(plon - prev_lon) > 180:
+                segs.append([])
+            segs[-1].append(proj(plon, plat))
+            prev_lon = plon
+
+        ex, ey = proj(glon, glat)
+        loc_txt = f"{country} ({state})" if state else country
+        status_plain = "Confirmed QSL" if conf else "Pending QSL"
+        title_tip = esc(f"{call} • {grid} • {loc_txt} ({band} {mode}) • {mi:,} mi ({km:,} km) • {date_s} • {status_plain}")
+        qrz_url = f"https://www.qrz.com/db/{urllib.parse.quote(call)}"
+
+        poly_elems: list[str] = []
+        for seg in segs:
+            if len(seg) >= 2:
+                p_str = " ".join(f"{x},{y}" for x, y in seg)
+                poly_elems.append(f'<polyline class="arc-glow" points="{p_str}" fill="none" stroke="{a_glow}" stroke-width="4" stroke-linecap="round"/>')
+                poly_elems.append(f'<polyline class="arc-core" points="{p_str}" fill="none" stroke="{a_core}" stroke-width="1.5" stroke-linecap="round"/>')
+                poly_elems.append(f'<polyline class="arc-hit" points="{p_str}" fill="none" stroke="transparent" stroke-width="11"/>')
+
+        svg_parts.append(
+            f'<a href="{qrz_url}" target="_blank" rel="noopener noreferrer">'
+            f'<g id="q{i}" class="qso conf-{conf} dx-{is_dx} cont-{esc(cont)}">'
+            f'<title>{title_tip}</title>'
+            f'<rect class="grid-box" x="{gx0}" y="{gy0}" width="{gw}" height="{gh}" fill="{g_fill}" stroke="{g_stroke}" stroke-width="1.1"/>'
+            + "".join(poly_elems)
+            + f'<circle class="end-dot" cx="{ex}" cy="{ey}" r="2.6" fill="#ffffff"/>'
+            f'<circle cx="{ex}" cy="{ey}" r="8" fill="transparent"/>'
+            f'</g></a>'
+        )
+
+    for i, q in enumerate(qsos):
+        call, grid, country, state, cont, _, _, _, _, mi, km, conf, date_s, rst_s, rst_r, band, mode = q
+        loc_txt = esc(f"{country} ({state})" if state else country)
+        rst_txt = f" &bull; RST {esc(rst_s or '--')}/{esc(rst_r or '--')}" if (rst_s or rst_r) else ""
+        badge_html = (
+            '<strong style="color:#00e5ff">&#9733; Confirmed</strong>'
+            if conf
+            else '<span style="color:#ff7b54">Pending QSL</span>'
+        )
+        hud_items.append(
+            f'<div id="h{i}" class="hud-item">'
+            f'<span><strong style="color:#fff">{esc(call)}</strong> &bull; {esc(grid)} &bull; {loc_txt} ({esc(band)} {esc(mode)})</span>'
+            f'<span>{mi:,} mi ({km:,} km){rst_txt} &bull; {esc(date_s)} &bull; {badge_html}</span>'
+            f'</div>'
+        )
+
+    hx, hy = proj(HOME["lon"], HOME["lat"])
+    svg_parts.append(f'<circle cx="{hx}" cy="{hy}" r="10" fill="rgba(255,42,133,0.36)" pointer-events="none"/>')
+    svg_parts.append(f'<circle cx="{hx}" cy="{hy}" r="4.5" fill="#ffffff" stroke="#00e5ff" stroke-width="2" pointer-events="none"/>')
+    svg_parts.append("</svg>")
+
+    radios_html = [
+        '<input class="qw-radio" type="radio" name="kf" id="kf-all" checked />',
+        '<input class="qw-radio" type="radio" name="kf" id="kf-conf" />',
+        '<input class="qw-radio" type="radio" name="kf" id="kf-dx" />',
+    ] + [f'<input class="qw-radio" type="radio" name="kf" id="kf-{c}" />' for c in active_conts] + [
+        f'<input class="qw-radio" type="radio" name="kz" id="kz-{z_id}" {"checked" if idx == 0 else ""} />'
+        for idx, (z_id, _, _) in enumerate(zoom_presets)
+    ]
+
+    filter_labels_html = [
+        f'<label class="qw-btn" for="kf-all">All ({stats["total"]})</label>',
+        f'<label class="qw-btn" for="kf-conf">Confirmed &#9733; ({stats["confirmed"]})</label>',
+        f'<label class="qw-btn" for="kf-dx">DX Only ({stats["dx"]})</label>',
+    ] + [
+        f'<label class="qw-btn" for="kf-{c}">{cont_labels[c]} ({stats["by_continent"][c]})</label>'
+        for c in active_conts
+    ]
+
+    zoom_labels_html = [
+        f'<label class="qw-zbtn" for="kz-{z_id}" title="Zoom to {z_lbl}">{z_lbl}</label>'
+        for z_id, z_lbl, _ in zoom_presets
+    ]
+
+    doc = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KF8GNZ • Interactive World Contacts Map (QRZ Sandbox Edition)</title>
+  <style>{"".join(css_rules)}</style>
+</head>
+<body>
+  <div class="qw-root">
+    {"".join(radios_html)}
+    <div class="qw-head">
+      <div>
+        <div class="qw-title">KF8GNZ &bull; {esc(stats["mode_title"])} Interactive World Contacts</div>
+        <div class="qw-sub">Grandville, MI (EN72cv) &bull; Xiegu G90 @ 15W + 130' EFHW &bull; Synced {esc(stats["updated_date"])}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;font-size:11.5px;flex-wrap:wrap;">
+        <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#00e5ff;margin-right:4px;"></span>Confirmed ({stats["confirmed"]})</span>
+        <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4d8d;margin-right:4px;"></span>Pending ({stats["pending"]})</span>
+        <a class="qw-ext" href="https://www.ericvb.com/p/radio.html" target="_blank" rel="noopener noreferrer">Full Wheel-Zoom Map &#8599;</a>
+      </div>
+    </div>
+    <div class="qw-pills">
+      <div class="qw-fgrp">{"".join(filter_labels_html)}</div>
+    </div>
+    <div class="qw-stage">
+      <div class="qw-zoombar">{"".join(zoom_labels_html)}</div>
+      <div class="qw-pan">{"".join(svg_parts)}</div>
+    </div>
+    <div class="qw-hud">
+      <div class="hud-default">
+        <span>Hover any arc or grid square for QSO details (click any station to open on QRZ) &bull; Use top-right buttons to zoom</span>
+      </div>
+      {"".join(hud_items)}
+    </div>
+    <div class="qw-stats">
+      <div class="qw-stat"><div class="qw-val">{stats["total"]}</div><div class="qw-lbl">{esc(stats["mode_title"])} QSOs</div></div>
+      <div class="qw-stat"><div class="qw-val">{stats["grids"]}</div><div class="qw-lbl">Unique Grids</div></div>
+      <div class="qw-stat"><div class="qw-val">{stats["countries"]}+</div><div class="qw-lbl">Countries</div></div>
+      <div class="qw-stat"><div class="qw-val">{stats["continents"]}</div><div class="qw-lbl">Continents</div></div>
+      <div class="qw-stat"><div class="qw-val">{stats["states"]}</div><div class="qw-lbl">US States</div></div>
+      <div class="qw-stat"><div class="qw-val" style="color:#ff7b54;">{stats["best_dx"]["mi"]:,} mi</div><div class="qw-lbl">Best DX ({esc(stats["best_dx"]["call"])})</div></div>
+    </div>
+  </div>
+</body>
+</html>
+"""
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(doc, encoding="utf-8")
+
+
 def main() -> None:
     fetch_qrz_adif_if_configured()
 
@@ -927,6 +1208,7 @@ def main() -> None:
     )
     (DIST_DIR / "embed.js").write_text(EMBED_JS_TEMPLATE.lstrip(), encoding="utf-8")
     (DIST_DIR / "index.html").write_text(INDEX_HTML_TEMPLATE.lstrip(), encoding="utf-8")
+    render_qrz_css_widget(geo, qsos, stats, DIST_DIR / "qrz-widget.html")
 
     render_poster_svg_and_png(
         geo,

@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -42,6 +42,19 @@ jobs:
         env:
           QRZ_LOGBOOK_API_KEY: ${{ secrets.QRZ_LOGBOOK_API_KEY }}
         run: python radio-map/scripts/build_map.py
+
+      - name: Backup updated ADIF logbook to repo (resets GitHub 60-day cron inactivity timer)
+        if: github.event_name != 'push'
+        run: |
+          if ! git diff --quiet radio-map/logbook/; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add radio-map/logbook/
+            git commit -m "chore(radio-map): auto-sync QRZ logbook updates [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "No QSO or confirmation changes since last sync; skipping repo commit."
+          fi
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

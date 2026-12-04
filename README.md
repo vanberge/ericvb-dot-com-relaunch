@@ -47,6 +47,5 @@ Switch Blogger to **`<> HTML view`** and paste these **2 lines**:
 - Live URL: `https://vanberge.github.io/ericvb-dot-com-relaunch/radio-map/`
 
 #### C. QRZ.com Biography (`qrz.com/db/KF8GNZ`)
-Paste [`qrz/KF8GNZ_QRZ_Source_Code.html`](./qrz/KF8GNZ_QRZ_Source_Code.html) into QRZ's **Source** editor. It embeds:
-- `https://vanberge.github.io/ericvb-dot-com-relaunch/radio-map/KF8GNZ_Digital_Contacts_Map.png` (`2400×1350`, auto-updated on every sync!)
-- Clickable **`► Interactive Map on EricVB.com`** button linking to `https://www.ericvb.com/p/radio.html`
+Paste [`qrz/KF8GNZ_QRZ_Source_Code.html`](./qrz/KF8GNZ_QRZ_Source_Code.html) into QRZ's **Source** editor *(important: click the **Save** icon while still in **Source** mode so CKEditor's visual mode doesn't strip the `<iframe>`)*. It embeds:
+- **`qrz-widget.html`** (`https://vanberge.github.io/ericvb-dot-com-relaunch/radio-map/qrz-widget.html`) — a **100% Zero-JavaScript (Pure CSS + Inline SVG)** interactive map engineered specifically to run inside QRZ's scriptless `sandbox` iframe (continent/status filter pills, smooth region zoom buttons, hover QSO readouts, and clickable QRZ station links), backed automatically by the `2400×1350` `KF8GNZ_Digital_Contacts_Map.png` fallback!
