@@ -1,0 +1,4 @@
+pages_dist/
+__pycache__/
+*.pyc
+.DS_Store

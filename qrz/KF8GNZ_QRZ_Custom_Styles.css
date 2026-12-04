@@ -1,0 +1,22 @@
+/* Paste directly into QRZ: Edit KF8GNZ -> "Set custom CSS styles..." (no <style> tags needed) */
+
+a[href*="ericvb.com"] {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.22s ease,
+              background 0.22s ease,
+              filter 0.22s ease !important;
+  box-shadow: 0 4px 14px rgba(255, 42, 133, 0.35) !important;
+  will-change: transform;
+}
+
+a[href*="ericvb.com"]:hover {
+  transform: translateY(-2px) scale(1.045) !important;
+  background: linear-gradient(95deg, #ff3d9a 0%, #ff8a5c 60%, #00d4ff 100%) !important;
+  box-shadow: 0 8px 24px rgba(255, 42, 133, 0.55),
+              0 0 16px rgba(0, 229, 255, 0.4) !important;
+  filter: brightness(1.06);
+}
+
+a[href*="ericvb.com"]:active {
+  transform: translateY(0px) scale(0.99) !important;
+}
