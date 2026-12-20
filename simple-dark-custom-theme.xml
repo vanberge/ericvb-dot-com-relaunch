@@ -2097,6 +2097,21 @@ body.mobile {
   margin: 0 !important;
 }
 
+.mobile h2.date-header {
+  margin: 0 0 8px 15px !important;
+  padding: 0 !important;
+}
+
+.mobile .date-header span {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.mobile .post {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
 .mobile .mobile-post-outer,
 .mobile .post-outer,
 .mobile .blog-posts > div:first-child .mobile-post-outer {
@@ -2247,6 +2262,14 @@ body.mobile {
   .date-posts {
     padding: 0 !important;
     margin: 0 !important;
+  }
+  h2.date-header {
+    margin: 0 0 8px 15px !important;
+    padding: 0 !important;
+  }
+  .date-header span {
+    margin: 0 !important;
+    padding: 0 !important;
   }
   .column-left-inner {
     padding: 16px 14px 0 14px !important;
