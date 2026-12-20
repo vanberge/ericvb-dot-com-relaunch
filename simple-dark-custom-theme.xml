@@ -1007,6 +1007,7 @@ body {
 
 /* Main Blog Frame */
 .content-outer {
+  box-sizing: border-box;
   border-radius: 16px;
   border: 1.5px solid rgba(255, 42, 133, 0.38);
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65), 0 0 24px rgba(255, 42, 133, 0.08) !important;
@@ -1806,7 +1807,7 @@ body:not(.mobile) #blog-pager-newer-link {
   align-items: center !important;
   justify-content: space-between !important;
   gap: 10px !important;
-  padding: 12px 15px 22px 15px !important;
+  padding: 10px 2px 20px 2px !important;
   margin: 8px 0 0 0 !important;
   height: auto !important;
   overflow: visible !important;
@@ -2075,10 +2076,104 @@ body:not(.mobile) #blog-pager-newer-link {
   transform: translateX(3px);
 }
 
+/* Tighten mobile horizontal gutters (eliminates stacked Blogger .date-outer + card padding waste) */
+body.mobile {
+  padding: 4px 4px 20px 4px !important;
+}
+
+.mobile .main-inner {
+  padding-top: 12px !important;
+  padding-bottom: 20px !important;
+}
+
+.mobile .main-inner .column-center-inner {
+  padding: 0 7px !important;
+}
+
+.mobile .blog-posts,
+.mobile .date-outer,
+.mobile .date-posts {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
 .mobile .mobile-post-outer,
-.mobile .post-outer {
+.mobile .post-outer,
+.mobile .blog-posts > div:first-child .mobile-post-outer {
   background-color: var(--evb-bg-card) !important;
   border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 14px !important;
+  padding: 16px 14px !important;
+  margin-bottom: 18px !important;
+}
+
+/* Full-width, unfloated mobile post images so headings never wrap beside shrunk thumbnails */
+.mobile .post-body .separator,
+.mobile .post-body .tr-caption-container {
+  display: flow-root !important;
+  float: none !important;
+  clear: both !important;
+  width: 100% !important;
+  margin: 14px 0 !important;
+  padding: 0 !important;
+  text-align: center !important;
+}
+
+.mobile .post-body .separator a,
+.mobile .post-body .separator span,
+.mobile .post-body a[style*="float"],
+.mobile .post-body span[style*="float"],
+.mobile .post-body a:has(> img),
+.mobile .post-body span:has(> img) {
+  display: block !important;
+  float: none !important;
+  clear: both !important;
+  width: 100% !important;
+  margin: 0 0 12px 0 !important;
+  padding: 0 !important;
+  white-space: normal !important;
+}
+
+.mobile .post-body .separator a:last-child,
+.mobile .post-body .separator span:last-child {
+  margin-bottom: 0 !important;
+}
+
+.mobile .post-body p:has(> img),
+.mobile .post-body p:has(> span > img),
+.mobile .post-body p:has(> a > img) {
+  clear: both !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.mobile .post-body .separator img,
+.mobile .post-body p img,
+.mobile .post-body > img,
+.mobile .post-body a > img,
+.mobile .post-body span > img {
+  display: block !important;
+  float: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 72vh;
+  object-fit: contain;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+}
+
+.mobile .post-body .km-wrap img {
+  display: inline-block !important;
+  width: auto !important;
+  margin: 0 !important;
+}
+
+.mobile .post-body h1,
+.mobile .post-body h2,
+.mobile .post-body h3,
+.mobile .post-body h4 {
+  clear: both !important;
 }
 
 .mobile #header-inner a img,
@@ -2104,6 +2199,9 @@ body:not(.mobile) #blog-pager-newer-link {
 }
 
 @media screen and (max-width: 780px) {
+  body {
+    padding: 4px 4px 20px 4px !important;
+  }
   .mobile-menu-btn {
     display: block !important;
   }
@@ -2118,6 +2216,10 @@ body:not(.mobile) #blog-pager-newer-link {
     object-fit: cover;
     -webkit-mask-image: none;
     mask-image: none;
+  }
+  .main-inner {
+    padding-top: 12px !important;
+    padding-bottom: 20px !important;
   }
   .main-inner .columns {
     padding-left: 0 !important;
@@ -2137,13 +2239,17 @@ body:not(.mobile) #blog-pager-newer-link {
     margin: 0 !important;
   }
   .main-inner .column-center-inner {
-    padding: 0 12px !important;
+    padding: 0 7px !important;
   }
-  .main-inner .column-center-inner .section {
+  .main-inner .column-center-inner .section,
+  .blog-posts,
+  .date-outer,
+  .date-posts {
+    padding: 0 !important;
     margin: 0 !important;
   }
   .column-left-inner {
-    padding: 16px 16px 0 16px !important;
+    padding: 16px 14px 0 14px !important;
     border-top: 1px solid var(--evb-border-subtle);
   }
   .column-left-outer #BlogArchive1,
@@ -2151,7 +2257,70 @@ body:not(.mobile) #blog-pager-newer-link {
     display: none !important;
   }
   body:not(.mobile) .post-outer {
-    padding: 18px 18px !important;
+    border-radius: 14px !important;
+    padding: 16px 14px !important;
+    margin-bottom: 18px !important;
+  }
+  .post-body .separator,
+  .post-body .tr-caption-container {
+    display: flow-root !important;
+    float: none !important;
+    clear: both !important;
+    width: 100% !important;
+    margin: 14px 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+  }
+  .post-body .separator a,
+  .post-body .separator span,
+  .post-body a[style*="float"],
+  .post-body span[style*="float"],
+  .post-body a:has(> img),
+  .post-body span:has(> img) {
+    display: block !important;
+    float: none !important;
+    clear: both !important;
+    width: 100% !important;
+    margin: 0 0 12px 0 !important;
+    padding: 0 !important;
+    white-space: normal !important;
+  }
+  .post-body .separator a:last-child,
+  .post-body .separator span:last-child {
+    margin-bottom: 0 !important;
+  }
+  .post-body p:has(> img),
+  .post-body p:has(> span > img),
+  .post-body p:has(> a > img) {
+    clear: both !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .post-body .separator img,
+  .post-body p img,
+  .post-body > img,
+  .post-body a > img,
+  .post-body span > img {
+    display: block !important;
+    float: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 72vh;
+    object-fit: contain;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+  }
+  .post-body .km-wrap img {
+    display: inline-block !important;
+    width: auto !important;
+    margin: 0 !important;
+  }
+  .post-body h1,
+  .post-body h2,
+  .post-body h3,
+  .post-body h4 {
+    clear: both !important;
   }
 }
 /*]]>*/</style>
