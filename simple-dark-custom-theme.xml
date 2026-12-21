@@ -1246,12 +1246,14 @@ a.evb-bmc-opt2:hover .evb-bmc-heart-icon {
 }
 
 /* --- MODERN DARK POST CARDS (Desktop and Single Post) --- */
-h2.date-header {
+h2.date-header,
+div.date-header {
   margin: 0 0 8px 4px !important;
+  font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif !important;
   font-size: 12px !important;
   font-weight: 800 !important;
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
+  text-transform: uppercase !important;
+  letter-spacing: 1.2px !important;
 }
 
 .date-header span {
@@ -2092,14 +2094,25 @@ body.mobile {
 
 .mobile .blog-posts,
 .mobile .date-outer,
+.mobile .mobile-date-outer,
 .mobile .date-posts {
   padding: 0 !important;
   margin: 0 !important;
+  border: none !important;
+  border-bottom: none !important;
 }
 
-.mobile h2.date-header {
+.mobile h2.date-header,
+.mobile div.date-header,
+.mobile .date-header {
   margin: 0 0 8px 15px !important;
   padding: 0 !important;
+  font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1.2px !important;
+  line-height: 1.3 !important;
 }
 
 .mobile .date-header span {
@@ -2116,10 +2129,79 @@ body.mobile {
 .mobile .post-outer,
 .mobile .blog-posts > div:first-child .mobile-post-outer {
   background-color: var(--evb-bg-card) !important;
-  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border: 1px solid rgba(0, 229, 255, 0.28) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38), 0 0 12px rgba(0, 229, 255, 0.05) !important;
   border-radius: 14px !important;
   padding: 16px 14px !important;
-  margin-bottom: 18px !important;
+  margin-bottom: 20px !important;
+}
+
+.mobile .mobile-post-outer > a,
+.mobile .mobile-post-outer > a:link,
+.mobile .mobile-post-outer > a:visited,
+.mobile .mobile-post-outer > a:hover {
+  display: block !important;
+  text-decoration: none !important;
+}
+
+.mobile h3.mobile-index-title {
+  width: auto !important;
+  max-width: 100% !important;
+  margin: 0 0 10px 0 !important;
+  padding: 0 !important;
+  font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif !important;
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  line-height: 1.3 !important;
+  color: #ffffff !important;
+  transition: color 0.18s ease;
+}
+
+.mobile .mobile-post-outer > a:hover h3.mobile-index-title,
+.mobile .mobile-post-outer > a:active h3.mobile-index-title {
+  color: var(--evb-cyan) !important;
+}
+
+.mobile .mobile-index-contents {
+  margin: 0 !important;
+  padding-top: 2px !important;
+}
+
+.mobile .mobile-index-thumbnail {
+  float: left !important;
+  margin: 3px 12px 4px 0 !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background: #0d0c16 !important;
+  line-height: 0 !important;
+}
+
+.mobile .mobile-index-thumbnail .Image,
+.mobile .mobile-index-thumbnail img {
+  display: block !important;
+  width: 72px !important;
+  height: 72px !important;
+  object-fit: cover !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.mobile .post-footer {
+  margin: 14px 0 0 0 !important;
+  padding: 8px 12px !important;
+}
+
+.mobile .post-footer-line {
+  margin: 0 !important;
+}
+
+.mobile .post-footer-line:empty,
+.mobile .post-footer-line > span:empty {
+  display: none !important;
+  margin: 0 !important;
 }
 
 /* Full-width, unfloated mobile post images so headings never wrap beside shrunk thumbnails */
@@ -2259,11 +2341,16 @@ body.mobile {
   .main-inner .column-center-inner .section,
   .blog-posts,
   .date-outer,
+  .mobile-date-outer,
   .date-posts {
     padding: 0 !important;
     margin: 0 !important;
+    border: none !important;
+    border-bottom: none !important;
   }
-  h2.date-header {
+  h2.date-header,
+  div.date-header,
+  .date-header {
     margin: 0 0 8px 15px !important;
     padding: 0 !important;
   }
@@ -2280,9 +2367,11 @@ body.mobile {
     display: none !important;
   }
   body:not(.mobile) .post-outer {
+    border: 1px solid rgba(0, 229, 255, 0.28) !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38), 0 0 12px rgba(0, 229, 255, 0.05) !important;
     border-radius: 14px !important;
     padding: 16px 14px !important;
-    margin-bottom: 18px !important;
+    margin-bottom: 20px !important;
   }
   .post-body .separator,
   .post-body .tr-caption-container {
